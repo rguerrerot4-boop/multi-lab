@@ -5,9 +5,14 @@ import {
   Montserrat_700Bold,
   useFonts,
 } from "@expo-google-fonts/montserrat";
-import { router, Stack } from "expo-router";
+import { router, Stack, usePathname } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { ActivityIndicator, Platform, View } from "react-native";
+import {
+  ActivityIndicator,
+  Platform,
+  View,
+  useWindowDimensions,
+} from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { WelcomeHost } from "@/components/WelcomeTransition";
 import { AppProvider } from "@/store/AppStore";
@@ -16,6 +21,7 @@ import "@/data/pancreogen"; // agrega el frasco 360° de PANCREOGEN
 import "@/data/tearsoft"; // agrega la caja fotografiada de TEARSOFT
 import "@/data/deferol"; // agrega la caja fotografiada de DEFEROL
 import "@/data/vitybell"; // agrega la caja fotografiada de VITYBELL
+import { COLUMNA, rutaCompleta, usaColumna } from "@/lib/columna";
 import { colors } from "@/theme";
 
 // En navegador: sin el resaltado gris/azul al tocar y sin contorno de foco al usar el dedo o el ratón
@@ -52,6 +58,10 @@ export default function RootLayout() {
     Montserrat_600SemiBold,
     Montserrat_700Bold,
   });
+  const { width } = useWindowDimensions();
+  const ruta = usePathname();
+  // en pantallas anchas, la app en una columna del ancho de un celular (ver src/lib/columna.ts)
+  const columna = usaColumna(width) && !rutaCompleta(ruta);
 
   if (!loaded) {
     return (
@@ -72,40 +82,59 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <AppProvider>
         <StatusBar style="dark" />
-        <View style={{ flex: 1 }}>
-          <Stack
-            screenOptions={{
-              headerShown: false,
-              contentStyle: { backgroundColor: colors.bg },
-              animation: "slide_from_right",
-            }}
+        <View
+          style={{
+            flex: 1,
+            alignItems: columna ? "center" : "stretch",
+            backgroundColor: columna ? colors.petroleo : colors.bg,
+          }}
+        >
+          <View
+            style={
+              columna
+                ? {
+                    flex: 1,
+                    width: COLUMNA,
+                    overflow: "hidden",
+                    backgroundColor: colors.bg,
+                  }
+                : { flex: 1, width: "100%" }
+            }
           >
-            <Stack.Screen name="index" options={{ animation: "none" }} />
-            <Stack.Screen
-              name="auth/login"
-              options={{ animation: "fade", animationDuration: 450 }}
-            />
-            <Stack.Screen name="medico" options={{ animation: "fade" }} />
-            <Stack.Screen name="visitador" options={{ animation: "fade" }} />
-            <Stack.Screen
-              name="presentacion/[id]"
-              options={{
-                animation: "fade_from_bottom",
-                presentation: "fullScreenModal",
+            <Stack
+              screenOptions={{
+                headerShown: false,
+                contentStyle: { backgroundColor: colors.bg },
+                animation: "slide_from_right",
               }}
-            />
-            <Stack.Screen
-              name="visor/[id]"
-              options={{ animation: "fade", presentation: "fullScreenModal" }}
-            />
-            <Stack.Screen
-              name="ar/[id]"
-              options={{
-                animation: "fade_from_bottom",
-                presentation: "fullScreenModal",
-              }}
-            />
-          </Stack>
+            >
+              <Stack.Screen name="index" options={{ animation: "none" }} />
+              <Stack.Screen
+                name="auth/login"
+                options={{ animation: "fade", animationDuration: 450 }}
+              />
+              <Stack.Screen name="medico" options={{ animation: "fade" }} />
+              <Stack.Screen name="visitador" options={{ animation: "fade" }} />
+              <Stack.Screen
+                name="presentacion/[id]"
+                options={{
+                  animation: "fade_from_bottom",
+                  presentation: "fullScreenModal",
+                }}
+              />
+              <Stack.Screen
+                name="visor/[id]"
+                options={{ animation: "fade", presentation: "fullScreenModal" }}
+              />
+              <Stack.Screen
+                name="ar/[id]"
+                options={{
+                  animation: "fade_from_bottom",
+                  presentation: "fullScreenModal",
+                }}
+              />
+            </Stack>
+          </View>
           <WelcomeHost />
         </View>
       </AppProvider>

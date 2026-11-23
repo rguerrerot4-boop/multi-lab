@@ -184,7 +184,7 @@ function Revista({ id, visita }: { id: string; visita?: string }) {
 
             <View style={{ flex: 1, paddingHorizontal: pad, paddingTop: insets.top + 92, paddingBottom: insets.bottom + space.xl, justifyContent: 'space-between' }}>
               <Animated.View style={introUp(0)}>
-                <Text style={{ fontFamily: font.bold, fontSize: 11, letterSpacing: 3, color: colors.turquesa }}>
+                <Text style={{ fontFamily: font.bold, fontSize: 11, letterSpacing: 3, color: colors.accentSoft }}>
                   MULTI LAB · EDICIÓN {p.category.toUpperCase()}
                 </Text>
                 <View style={{ height: 1, backgroundColor: 'rgba(255,255,255,0.25)', marginTop: space.sm }} />
@@ -317,8 +317,8 @@ function Revista({ id, visita }: { id: string; visita?: string }) {
                 <Reveal key={step} at={80 + i * 90} from="left">
                   <View style={{ flexDirection: 'row', gap: space.lg, alignItems: 'flex-start' }}>
                     <View style={{ alignItems: 'center' }}>
-                      <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: colors.petroleo, alignItems: 'center', justifyContent: 'center' }}>
-                        <Text style={{ fontFamily: font.bold, fontSize: 16, color: colors.turquesa }}>{i + 1}</Text>
+                      <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: colors.petroleo, borderWidth: 2, borderColor: colors.turquesa, alignItems: 'center', justifyContent: 'center' }}>
+                        <Text style={{ fontFamily: font.bold, fontSize: 16, color: colors.white }}>{i + 1}</Text>
                       </View>
                     </View>
                     <Text style={{ flex: 1, fontFamily: font.semibold, fontSize: 18, lineHeight: 26, color: colors.petroleo, paddingTop: 8 }}>{step}</Text>
@@ -348,7 +348,7 @@ function Revista({ id, visita }: { id: string; visita?: string }) {
           {/* ---------- 3D ---------- */}
           <Section style={{ backgroundColor: colors.petroleo, paddingHorizontal: pad, paddingVertical: H * 0.1, alignItems: 'center', overflow: 'hidden' }}>
             <Reveal>
-              <Text style={{ fontFamily: font.bold, fontSize: 11, letterSpacing: 3, color: colors.turquesa, textAlign: 'center' }}>EXPLÓRALO</Text>
+              <Text style={{ fontFamily: font.bold, fontSize: 11, letterSpacing: 3, color: colors.accentSoft, textAlign: 'center' }}>EXPLÓRALO</Text>
               <Text style={{ fontFamily: font.bold, fontSize: Math.min(30, width * 0.075), color: colors.white, textAlign: 'center', marginTop: 6 }}>
                 Míralo por todos sus lados
               </Text>

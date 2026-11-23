@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
+import { Platform } from 'react-native';
 import {
   chats as initialChats,
   DEMO_USER,
@@ -86,8 +87,30 @@ const Ctx = createContext<AppState | null>(null);
 const nowLabel = () =>
   new Date().toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit', hour12: false });
 
+// En la web se recuerda el perfil con el que se entró mientras la pestaña siga abierta: al recargar la página
+// no se vuelve al inicio de sesión (los datos de demostración sí vuelven a su estado inicial).
+const SESION = 'multilab.sesion';
+const leerSesion = (): Role | null => {
+  if (Platform.OS !== 'web') return null;
+  try {
+    const r = window.sessionStorage.getItem(SESION);
+    return r === 'medico' || r === 'visitador' ? r : null;
+  } catch {
+    return null;
+  }
+};
+const guardarSesion = (r: Role | null) => {
+  if (Platform.OS !== 'web') return;
+  try {
+    if (r) window.sessionStorage.setItem(SESION, r);
+    else window.sessionStorage.removeItem(SESION);
+  } catch {
+    // sin almacenamiento (modo privado o bloqueado): la sesión solo dura hasta recargar
+  }
+};
+
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [role, setRole] = useState<Role | null>(null);
+  const [role, setRole] = useState<Role | null>(leerSesion);
   const [requests, setRequests] = useState(initialRequests);
   const [chats, setChats] = useState(initialChats);
   const [visits, setVisits] = useState(initialVisits);
@@ -112,6 +135,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const login = useCallback(
     (r: Role) => {
       setRole(r);
+      guardarSesion(r);
       logEvent('login', r);
     },
     [logEvent],
@@ -119,6 +143,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(() => {
     setRole(null);
+    guardarSesion(null);
   }, []);
 
   const createRequest: AppState['createRequest'] = useCallback(

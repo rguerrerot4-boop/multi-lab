@@ -90,9 +90,9 @@
   "voz": "Listo. Su estado ahora es No disponible."
  },
  {
-  "key": "19f2mn4",
-  "text": "No ha reportado material en mal estado. Si algo le llegó dañado, puede reportarlo desde la visita.",
-  "voz": "No ha reportado material en mal estado. Si algo le llegó dañado, puede reportarlo desde la visita."
+  "key": "1lu8m3t",
+  "text": "No ha reportado material en mal estado. Si algo le llegó dañado, puede reportarlo en Devoluciones, desde su inicio.",
+  "voz": "No ha reportado material en mal estado. Si algo le llegó dañado, puede reportarlo en Devoluciones, desde su inicio."
  },
  {
   "key": "1xrmjen",
@@ -133,6 +133,11 @@
   "key": "nir78q",
   "text": "Para «suplemento» coinciden CORAESSENS, PANCREOGEN y VITYBELL. ¿De cuál le cuento?",
   "voz": "Para suplemento coinciden Coraesens, Pancreogen y Vitibel. ¿De cuál le cuento?"
+ },
+ {
+  "key": "soqmiu",
+  "text": "Multi LAB no maneja precios ni ventas: es una herramienta para la visita médica. Puedo contarle lo que dice el empaque de cada producto.",
+  "voz": "Multilab no maneja precios ni ventas, es una herramienta para la visita médica. Puedo contarle lo que dice el empaque de cada producto."
  },
  {
   "key": "g2xmyo",

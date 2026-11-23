@@ -22,7 +22,7 @@ const preguntas = [
   'quién fue la última persona en visitarme', 'qué productos me dejaron', 'cuándo es mi próxima visita', 'cuántas visitas he tenido',
   'cómo van mis solicitudes', 'tengo mensajes', 'tengo notificaciones', 'cuál es mi estado', 'ponme en consulta', 'ponme libre', 'ponme no disponible',
   'tengo devoluciones', 'mis búsquedas', 'quién es mi visitador', 'qué productos hay',
-  'algo para el cabello', 'gotas para los ojos', 'vitamina d', 'magnesio', 'suplemento',
+  'algo para el cabello', 'gotas para los ojos', 'vitamina d', 'magnesio', 'suplemento', 'cuánto cuesta',
 ];
 const textos = new Map<string, string>();
 const add = (t: string) => textos.set(claveVoz(t), t);

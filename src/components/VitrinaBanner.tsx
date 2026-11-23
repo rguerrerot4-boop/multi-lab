@@ -2,7 +2,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useEffect } from 'react';
-import { Image, Platform, ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { Image, Platform, ScrollView, Text, View } from 'react-native';
+import { useAnchoApp } from '@/lib/columna';
 import { PressableScale } from '@/components/ui';
 import { PANCREOGEN } from '@/data/pancreogen';
 import { arModelUrls } from '@/lib/ar';
@@ -154,7 +155,7 @@ export function DeferolBanner() {
 
 /** Los productos reales con catálogo 3D, uno al lado del otro (se deslizan de lado en pantallas angostas) */
 export function Destacados() {
-  const { width } = useWindowDimensions();
+  const { width } = useAnchoApp();
   const w = Math.min(340, width - 72);
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} snapToInterval={w + space.md} decelerationRate="fast" contentContainerStyle={{ gap: space.md, paddingRight: space.lg }} style={{ marginHorizontal: -space.lg }}>

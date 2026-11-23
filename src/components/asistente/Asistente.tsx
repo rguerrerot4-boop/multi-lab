@@ -9,6 +9,7 @@ import { ASISTENTE, esActivacion, limpiar, responder, SUGERENCIAS, trato, type A
 import { callar, escucharSiempre, escucharUna, guardarPref, hablar, leerPref, precargar, puedeEscuchar, puedeHablar, type Escucha } from '@/lib/voz';
 import { useMine } from '@/store/AppStore';
 import { colors, font, radius, shadow, space, type } from '@/theme';
+import { anchoHoja } from '@/lib/columna';
 
 // «Multi», asistente virtual del profesional de salud: una burbuja flotante con el personaje, que se mueve de vez en cuando.
 // Al tocarla (o al decir «Hola Multi» con la activación por voz encendida) abre un panel para preguntarle
@@ -469,9 +470,7 @@ export function Asistente() {
               maxHeight: '84%',
               minHeight: 380,
               paddingBottom: insets.bottom + space.sm,
-              width: '100%',
-              maxWidth: 560,
-              alignSelf: 'center',
+              ...anchoHoja,
             }}
           >
             {/* cabecera */}

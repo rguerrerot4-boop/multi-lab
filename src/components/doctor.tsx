@@ -22,6 +22,7 @@ import {
 } from '@/data/mock';
 import { useMine } from '@/store/AppStore';
 import { colors, radius, space, type } from '@/theme';
+import { anchoHoja } from '@/lib/columna';
 
 export const STATE_STYLE: Record<DoctorState, { bg: string; fg: string; dot: string }> = {
   libre: { bg: colors.successSoft, fg: colors.success, dot: colors.success },
@@ -171,7 +172,7 @@ export function NeedSheet({ visible, onClose }: { visible: boolean; onClose: () 
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <Pressable style={{ flex: 1, backgroundColor: colors.overlay }} onPress={onClose} accessibilityLabel="Cerrar" />
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <View style={{ backgroundColor: colors.bg, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, maxHeight: height * 0.92, paddingBottom: insets.bottom + space.md }}>
+        <View style={[anchoHoja, { backgroundColor: colors.bg, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, maxHeight: height * 0.92, paddingBottom: insets.bottom + space.md }]}>
           <View style={{ alignItems: 'center', paddingTop: space.sm }}>
             <View style={{ width: 40, height: 4, borderRadius: 2, backgroundColor: colors.borderStrong }} />
           </View>

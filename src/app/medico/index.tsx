@@ -23,7 +23,11 @@ export default function MedicoInicio() {
   const today = new Date().toLocaleDateString('es-EC', { weekday: 'long', day: 'numeric', month: 'long' });
 
   return (
-    <Screen header={<BrandHeader unread={unreadNotices} onBell={() => router.push('/notificaciones')} />}>
+    <Screen
+      header={<BrandHeader unread={unreadNotices} onBell={() => router.push('/notificaciones')} />}
+      // espacio extra al final para que lo último no quede debajo de la burbuja del asistente
+      contentStyle={{ paddingBottom: space.xxl + 80 }}
+    >
       <View style={{ gap: 2 }}>
         <Text style={type.caption}>{capFirst(today)}</Text>
         <Text style={type.h1}>Hola, {me.name.split(' ').slice(0, 2).join(' ')}</Text>
@@ -68,8 +72,9 @@ export default function MedicoInicio() {
 
       {next ? (
         <View style={{ backgroundColor: colors.ink, borderRadius: radius.lg, padding: space.lg, gap: space.md }}>
-          <View style={[styles.row, { justifyContent: 'space-between' }]}>
-            <Text style={[type.overline, { color: colors.turquesa }]}>Próxima visita</Text>
+          {/* la fecha va a la izquierda: a la derecha queda debajo de la burbuja del asistente */}
+          <View style={{ gap: 2 }}>
+            <Text style={[type.overline, { color: colors.accentSoft }]}>Próxima visita</Text>
             <Text style={[type.label, { color: colors.white }]}>
               {dayLabel(next.dayOffset)} · {next.time}
             </Text>

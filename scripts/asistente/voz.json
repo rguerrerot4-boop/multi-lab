@@ -126,13 +126,6 @@
   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3EdVWxixFKeIQVrurcaiWMnJcwu/hf_20261113_160758_7489b89b-10c2-488f-8c67-fa35a694763b.mp3"
  },
  {
-  "key": "19f2mn4",
-  "text": "No ha reportado material en mal estado. Si algo le llegó dañado, puede reportarlo desde la visita.",
-  "voz": "No ha reportado material en mal estado. Si algo le llegó dañado, puede reportarlo desde la visita.",
-  "job": "651096b8-8c7b-4f24-9103-e751bf2a5af8",
-  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3EdVWxixFKeIQVrurcaiWMnJcwu/hf_20261113_160806_651096b8-8c7b-4f24-9103-e751bf2a5af8.mp3"
- },
- {
   "key": "1xrmjen",
   "text": "No ha publicado búsquedas con «Necesito un producto». Dígame qué busca y le digo qué productos coinciden.",
   "voz": "No ha publicado búsquedas con Necesito un producto. Dígame qué busca y le digo qué productos coinciden.",
@@ -355,5 +348,19 @@
   "voz": "Ahora su estado es No disponible. Los visitadores lo ven antes de pasar por su consultorio.",
   "job": "e8c55d02-6dde-4183-a532-ecf7556051c4",
   "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3EdVWxixFKeIQVrurcaiWMnJcwu/hf_20261113_160905_e8c55d02-6dde-4183-a532-ecf7556051c4.mp3"
+ },
+ {
+  "key": "1lu8m3t",
+  "text": "No ha reportado material en mal estado. Si algo le llegó dañado, puede reportarlo en Devoluciones, desde su inicio.",
+  "voz": "No ha reportado material en mal estado. Si algo le llegó dañado, puede reportarlo en Devoluciones, desde su inicio.",
+  "job": "cdd06c06-57a1-43bb-9f9d-a1a38bdba682",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3EdVWxixFKeIQVrurcaiWMnJcwu/hf_20261123_175707_cdd06c06-57a1-43bb-9f9d-a1a38bdba682.mp3"
+ },
+ {
+  "key": "soqmiu",
+  "text": "Multi LAB no maneja precios ni ventas: es una herramienta para la visita médica. Puedo contarle lo que dice el empaque de cada producto.",
+  "voz": "Multilab no maneja precios ni ventas, es una herramienta para la visita médica. Puedo contarle lo que dice el empaque de cada producto.",
+  "job": "aec5fd6a-6c77-44af-83b1-e7b4a66d9067",
+  "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3EdVWxixFKeIQVrurcaiWMnJcwu/hf_20261123_175706_aec5fd6a-6c77-44af-83b1-e7b4a66d9067.mp3"
  }
 ]

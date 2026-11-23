@@ -185,7 +185,7 @@ function cambiarEstado(s: DoctorState): Respuesta {
 }
 
 function devoluciones(c: AsistenteCtx): Respuesta {
-  if (!c.returns.length) return { text: 'No ha reportado material en mal estado. Si algo le llegó dañado, puede reportarlo desde la visita.' };
+  if (!c.returns.length) return { text: 'No ha reportado material en mal estado. Si algo le llegó dañado, puede reportarlo en Devoluciones, desde su inicio.', href: '/devoluciones', hrefLabel: 'Abrir devoluciones' };
   const r = c.returns[0];
   return { text: `Tiene ${plural(c.returns.length, 'devolución', 'devoluciones')}. La ${r.code} de ${productById(r.productId)?.name ?? r.productId} está ${minus(r.status)}.`, href: `/devolucion/${r.id}`, hrefLabel: 'Ver la devolución' };
 }
@@ -251,6 +251,11 @@ export function responder(pregunta: string, c: AsistenteCtx): Respuesta {
     if (has(t, /libre|disponible/)) return cambiarEstado('libre');
   }
   if (has(t, /mi estado|como estoy|que estado/)) return miEstado(c);
+
+  // precios y ventas: la app no los maneja (no simula venta ni dispensación)
+  if (has(t, /\bprecios?\b|\bcuanto (cuesta|vale)\b|\bcostos?\b|\bcomprar\b|\bvender\b|\bventas?\b|\bdescuentos?\b/)) {
+    return { text: 'Multi LAB no maneja precios ni ventas: es una herramienta para la visita médica. Puedo contarle lo que dice el empaque de cada producto.', chips: SUGERENCIAS };
+  }
 
   // productos: por nombre
   const p = products.find((x) => t.includes(normalize(x.name)));

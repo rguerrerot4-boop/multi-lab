@@ -84,7 +84,7 @@ export function FlipCard({
       >
         <Pressable onPress={toggle} style={{ flex: 1, gap: 6 }} accessibilityRole="button" accessibilityLabel="Volver al frente">
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-            <Text style={[type.overline, { color: colors.turquesa }]}>Vista rápida</Text>
+            <Text style={[type.overline, { color: colors.accentSoft }]}>Vista rápida</Text>
             <Ionicons name="close" size={18} color="#B9CCD0" />
           </View>
           <Text style={[type.h3, { color: colors.white }]} numberOfLines={2}>

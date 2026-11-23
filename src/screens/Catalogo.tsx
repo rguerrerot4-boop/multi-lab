@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { FlatList, Pressable, ScrollView, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import { FlatList, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { useAnchoApp } from '@/lib/columna';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { FlipCard } from '@/components/FlipCard';
 import { Destacados } from '@/components/VitrinaBanner';
@@ -14,7 +15,7 @@ import { colors, space, type } from '@/theme';
 // Catálogo multimedia interactivo (compartido por ambos roles)
 export default function Catalogo() {
   const { role, userId, unreadNotices, logEvent } = useMine();
-  const { width } = useWindowDimensions();
+  const { width } = useAnchoApp();
   const [q, setQ] = useState('');
   const [cat, setCat] = useState('Todos');
   const mine = repLabNames(userId ?? 'v1');

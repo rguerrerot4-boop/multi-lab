@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, useLocalSearchParams } from 'expo-router';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { FlatList, KeyboardAvoidingView, Modal, Platform, Pressable, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -8,6 +8,7 @@ import { AppHeader, Avatar, EmptyState, styles } from '@/components/ui';
 import { personById, productById, products } from '@/data/mock';
 import { useMine } from '@/store/AppStore';
 import { colors, font, radius, space, type } from '@/theme';
+import { anchoHoja } from '@/lib/columna';
 
 export default function ChatScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -21,11 +22,13 @@ export default function ChatScreen() {
     if (chat) markChatRead(chat.id);
   }, [chat?.id, chat?.messages.length]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!chat || !userId) {
+  // sin sesión (por ejemplo, un enlace abierto en otra pestaña) se pide iniciar sesión
+  if (!userId) return <Redirect href="/auth/login" />;
+  if (!chat) {
     return (
       <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
         <AppHeader title="Chat" />
-        <EmptyState icon="chatbubbles-outline" title="Abriendo conversación…" body="" />
+        <EmptyState icon="chatbubbles-outline" title="Conversación no encontrada" body="Puede que ya no exista. Abre tus mensajes para ver tus conversaciones." />
       </SafeAreaView>
     );
   }
@@ -128,7 +131,7 @@ export default function ChatScreen() {
 
       <Modal visible={picker} transparent animationType="slide" onRequestClose={() => setPicker(false)}>
         <Pressable style={{ flex: 1, backgroundColor: colors.overlay }} onPress={() => setPicker(false)} />
-        <View style={{ backgroundColor: colors.surface, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, padding: space.lg, gap: space.sm, paddingBottom: space.xxl }}>
+        <View style={[anchoHoja, { backgroundColor: colors.surface, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, padding: space.lg, gap: space.sm, paddingBottom: space.xxl }]}>
           <Text style={type.h2}>Compartir ficha</Text>
           {products.map((p) => (
             <Pressable

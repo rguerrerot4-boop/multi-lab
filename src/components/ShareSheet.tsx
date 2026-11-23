@@ -5,6 +5,7 @@ import { people, personById, type Product } from '@/data/mock';
 import { useMine } from '@/store/AppStore';
 import { colors, radius, space, type } from '@/theme';
 import { Avatar } from './ui';
+import { anchoHoja } from '@/lib/columna';
 
 // Hoja inferior para compartir una ficha de producto en un chat
 export function ShareSheet({ product, visible, onClose }: { product: Product; visible: boolean; onClose: () => void }) {
@@ -24,7 +25,7 @@ export function ShareSheet({ product, visible, onClose }: { product: Product; vi
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <Pressable style={{ flex: 1, backgroundColor: colors.overlay }} onPress={onClose} accessibilityLabel="Cerrar" />
-      <View style={{ backgroundColor: colors.surface, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, padding: space.lg, gap: space.md, paddingBottom: space.xxl }}>
+      <View style={[anchoHoja, { backgroundColor: colors.surface, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, padding: space.lg, gap: space.md, paddingBottom: space.xxl }]}>
         <View style={{ alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: colors.border }} />
         <Text style={type.h2}>Compartir ficha</Text>
         <Text style={type.bodyMuted}>{product.name} se enviará como tarjeta dentro del chat.</Text>

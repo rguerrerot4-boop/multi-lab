@@ -8,6 +8,7 @@ import { Avatar, Button, Chip, styles } from '@/components/ui';
 import { people, personById } from '@/data/mock';
 import { useMine } from '@/store/AppStore';
 import { colors, radius, space, type } from '@/theme';
+import { anchoHoja } from '@/lib/columna';
 
 /** Hoja para elegir con quién empezar la visita: las de hoy o una sin cita */
 export function StartVisitSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
@@ -43,7 +44,7 @@ export function StartVisitSheet({ visible, onClose }: { visible: boolean; onClos
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <Pressable style={{ flex: 1, backgroundColor: colors.overlay }} onPress={onClose} accessibilityLabel="Cerrar" />
-      <View style={{ backgroundColor: colors.bg, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, maxHeight: '86%', paddingBottom: insets.bottom + space.lg }}>
+      <View style={[anchoHoja, { backgroundColor: colors.bg, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, maxHeight: '86%', paddingBottom: insets.bottom + space.lg }]}>
         <View style={{ alignItems: 'center', paddingTop: space.sm }}>
           <View style={{ width: 40, height: 4, borderRadius: 2, backgroundColor: colors.borderStrong }} />
         </View>
