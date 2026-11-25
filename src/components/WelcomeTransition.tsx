@@ -1,5 +1,5 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { VectorLogo } from '@/components/AnimatedLogo';
@@ -13,7 +13,7 @@ import { colors, font, type } from '@/theme';
 // 5. La burbuja se encoge, suelta burbujas pequeñas en los colores de marca y la capa se desvanece.
 // El logotipo no se rota, deforma ni recolorea: solo aparece y escala de forma uniforme.
 
-type Req = { title: string; subtitle: string; greeting?: string; onCovered: () => void };
+type Req = { title: string; subtitle: string; greeting?: string; onCovered: () => void; covered?: boolean };
 
 let show: ((r: Req) => void) | null = null;
 
@@ -40,17 +40,22 @@ const BUBBLES = [
   { a: -125, d: 2.0, s: 5, c: colors.primary },
 ];
 
-export function WelcomeHost() {
-  const [req, setReq] = useState<Req | null>(null);
+let nextId = 0;
+
+// memo: el host no tiene props, así que no se vuelve a dibujar cuando cambia la pantalla de atrás.
+// La clave es fija por cada solicitud: antes era `Date.now()` y cualquier redibujo reiniciaba la
+// animación (y volvía a llamar a onCovered: doble animación y doble entrada a la cuenta).
+export const WelcomeHost = memo(function WelcomeHost() {
+  const [cur, setCur] = useState<{ id: number; req: Req } | null>(null);
   useEffect(() => {
-    show = (r) => setReq(r);
+    show = (r) => setCur({ id: ++nextId, req: r });
     return () => {
       show = null;
     };
   }, []);
-  if (!req) return null;
-  return <Welcome key={req.title + Date.now()} req={req} onDone={() => setReq(null)} />;
-}
+  if (!cur) return null;
+  return <Welcome key={cur.id} req={cur.req} onDone={() => setCur(null)} />;
+});
 
 function Welcome({ req, onDone }: { req: Req; onDone: () => void }) {
   const { width: W, height: H } = useWindowDimensions();
@@ -74,8 +79,9 @@ function Welcome({ req, onDone }: { req: Req; onDone: () => void }) {
   const running = useRef<Animated.CompositeAnimation | null>(null);
 
   const cover = () => {
-    if (covered.current) return;
+    if (covered.current || req.covered) return;
     covered.current = true;
+    req.covered = true; // una sola vez por solicitud, aunque el componente se vuelva a montar
     req.onCovered();
   };
   const fadeOut = (duration: number) => {

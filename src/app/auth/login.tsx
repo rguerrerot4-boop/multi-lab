@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { playWelcome } from '@/components/WelcomeTransition';
 import { AppHeader, Button, Card, Field, Screen, Segmented, styles } from '@/components/ui';
@@ -25,6 +25,7 @@ export default function Login() {
   const [remember, setRemember] = useState(true);
   const [errors, setErrors] = useState<{ email?: string; password?: string; form?: string }>({});
   const [loading, setLoading] = useState(false);
+  const enviando = useRef(false);
   const [showAviso, setShowAviso] = useState(!!aviso && !!AVISOS[aviso]);
 
   const fillDemo = () => {
@@ -41,6 +42,8 @@ export default function Login() {
     else if (password.length < 6) e.password = 'La contraseña debe tener al menos 6 caracteres.';
     setErrors(e);
     if (Object.keys(e).length) return;
+    if (enviando.current) return; // un segundo toque mientras entra no repite la bienvenida
+    enviando.current = true;
     setLoading(true);
     // el botón muestra su carga un momento y luego entra la animación de bienvenida
     const me = personById(DEMO_USER[role]);
@@ -50,6 +53,7 @@ export default function Login() {
         subtitle: role === 'medico' ? me.title : me.org.replace(' (ficticio)', ''),
         greeting: me.name.startsWith('Dra.') ? 'Bienvenida' : 'Bienvenido',
         onCovered: () => {
+          enviando.current = false;
           setLoading(false);
           login(role);
           router.replace(role === 'medico' ? '/medico' : '/visitador');
