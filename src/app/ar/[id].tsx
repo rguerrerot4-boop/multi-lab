@@ -40,13 +40,14 @@ export default function ArScreen() {
   const stageH = 300;
   // en la computadora no hay cámara para la AR: solo vista previa
   const device = arDevice();
-  // PANCREOGEN, TEARSOFT, DEFEROL y VITYBELL se proyectan más grandes que el producto real (para leer el empaque)
+  // PANCRIVA, LUBRAVIS, SOLDEVA y FLORIVA se proyectan más grandes que su tamaño real (para leer el empaque)
   const bigger = p.id === 'pan' || p.id === 'tea' || p.id === 'def' || p.id === 'vit';
 
   const launch = async () => {
     setBusy(true);
     logEvent('ar_abierto', p.id);
-    const r = await openAR(p);
+    // modelo del producto ficticio (ar/models/<id>-f.glb)
+    const r = await openAR({ id: `${p.id}-f`, name: p.name, arTitle: p.arTitle });
     setResult(r);
     setBusy(false);
   };
@@ -221,9 +222,7 @@ export default function ArScreen() {
             <Text style={{ fontFamily: font.semibold, fontSize: 15, color: colors.white }}>Ver en 3D · 360°</Text>
           </Pressable>
           <Text style={{ fontFamily: font.medium, fontSize: 11, lineHeight: 16, color: '#8FA7AD', textAlign: 'center' }}>
-            {p.real
-              ? `Modelo hecho con las fotos del empaque (tamaño aproximado).${bigger ? ' En AR se muestra más grande que el real, para que se lea el empaque.' : ''} Se descarga la primera vez y necesita internet.`
-              : 'Modelo ilustrativo de un producto ficticio. Se descarga la primera vez (unos 150 KB) y necesita internet.'}
+            {`Modelo 3D de un producto ficticio (tamaño aproximado).${bigger ? ' En AR se muestra más grande que el real, para que se lea el empaque.' : ''} Se descarga la primera vez y necesita internet.`}
           </Text>
           <Pressable onPress={() => Linking.openURL(arCardPdf(p.id)).catch(() => {})} accessibilityRole="link" hitSlop={6} style={{ alignSelf: 'center' }}>
             <Text style={{ fontFamily: font.semibold, fontSize: 13, color: colors.white, textDecorationLine: 'underline' }}>Descargar la tarjeta para imprimir (PDF)</Text>

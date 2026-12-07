@@ -2,11 +2,10 @@
 
 Diseño en la línea de la ficha de la app: portada oscura con el nombre gigante detrás de la caja 3D,
 borde de papel rasgado, cifras grandes en recuadro, modo de uso con números grandes, avisos y, en la
-segunda página, las tablas del empaque (CORAESSENS) y un botón para abrir la realidad aumentada con
+segunda página, las tablas del empaque y un botón para abrir la realidad aumentada con
 la tarjeta de ese producto.
 
-Colores: los del empaque para CORAESSENS (producto real, con permiso de Nutrabiotics) y los de
-Multi LAB para los productos ficticios.
+Productos y laboratorio (Bioandes) ficticios del prototipo académico Multi LAB. Colores: los de cada empaque.
 
 Uso:
   node --experimental-strip-types scripts/ar/export-products.mts
@@ -45,13 +44,13 @@ for name, folder in (("R", "400Regular"), ("M", "500Medium"), ("S", "600SemiBold
 
 
 def palette(p):
-    if p["id"] == "pan":  # teal de la etiqueta de PANCREOGEN
+    if p["id"] == "pan":  # teal de la etiqueta de PANCRIVA
         return dict(main="#1F6B6E", mainDeep="#0E3A3C", bg="#0E3A3C", bgDeep="#061718", paper="#EEF3F3", line="#CFDCDC", ink="#0B2526", giant="#8FD3CC", muted="#4F6467")
-    if p["id"] == "vit":  # rosado, rojo y ciruela de la caja de VITYBELL (el rosado solo como fondo)
+    if p["id"] == "vit":  # rosado, rojo y ciruela de la caja de FLORIVA (el rosado solo como fondo)
         return dict(main="#C2223F", mainDeep="#8E1430", bg="#3A2440", bgDeep="#24152A", paper="#F7ECF5", line="#E8D3E5", ink="#3A2440", giant="#C2223F", muted="#6B5670")
-    if p["id"] == "def":  # turquesa de la caja de DEFEROL (el turquesa claro solo como fondo y decoración)
+    if p["id"] == "def":  # turquesa de la caja de SOLDEVA (el turquesa claro solo como fondo y decoración)
         return dict(main="#0E6A66", mainDeep="#0B3332", bg="#0E6A66", bgDeep="#0B3332", paper="#EEFAF9", line="#C5E9E5", ink="#0B3332", giant="#66D9CF", muted="#43605E")
-    if p["id"] == "tea":  # azul marino de la caja de TEARSOFT (el celeste solo como fondo)
+    if p["id"] == "tea":  # azul marino de la caja de LUBRAVIS (el celeste solo como fondo)
         return dict(main="#32316C", mainDeep="#1E1D4A", bg="#32316C", bgDeep="#1E1D4A", paper="#F3F8FD", line="#D3E3F2", ink="#1C1B3F", giant="#2C77AC", muted="#55607A")
     if p["id"] == "cor":
         return dict(main="#C9262F", mainDeep="#99161F", bg="#5C2C78", bgDeep="#341447", paper="#FBEDEE", line="#E9C9CD", ink="#2B1236", giant="#C9262F", muted="#6E5A72")
@@ -130,21 +129,21 @@ def render_box(faces, w, h, d, size=900, yaw=-0.62, tilt=0.36):
 
 
 def faces_for(p):
-    if p["id"] == "vit":  # fotos rectificadas de la caja (scripts/vitybell/texturas.py)
-        tex = os.path.join(ROOT, "assets", "vitybell")
+    if p["id"] == "vit":  # caras de la caja ficticia
+        tex = os.path.join(ROOT, "assets", "floriva")
         names = {"front": "frente", "right": "derecha", "top": "arriba"}
-        return {f: Image.open(os.path.join(tex, f"{n}.jpg")) for f, n in names.items()}, (1.62, 1, 0.33)
-    if p["id"] == "def":  # fotos rectificadas de la caja (scripts/deferol/texturas.py)
-        tex = os.path.join(ROOT, "assets", "deferol")
+        return {f: Image.open(os.path.join(tex, f"ficticio-{n}.jpg")) for f, n in names.items()}, (1.62, 1, 0.33)
+    if p["id"] == "def":  # caras de la caja ficticia
+        tex = os.path.join(ROOT, "assets", "soldeva")
         names = {"front": "frente", "right": "derecha", "top": "arriba"}
-        return {f: Image.open(os.path.join(tex, f"{n}.jpg")) for f, n in names.items()}, (1.636, 1, 0.335)
-    if p["id"] == "tea":  # fotos rectificadas de la caja (scripts/tearsoft/texturas.py)
-        tex = os.path.join(ROOT, "assets", "tearsoft")
+        return {f: Image.open(os.path.join(tex, f"ficticio-{n}.jpg")) for f, n in names.items()}, (1.636, 1, 0.335)
+    if p["id"] == "tea":  # caras de la caja ficticia
+        tex = os.path.join(ROOT, "assets", "lubravis")
         names = {"front": "frente", "right": "costado", "top": "tapa"}
-        return {f: Image.open(os.path.join(tex, f"{n}.jpg")) for f, n in names.items()}, (1, 1.963, 0.79)
+        return {f: Image.open(os.path.join(tex, f"ficticio-{n}.jpg")) for f, n in names.items()}, (1, 1.963, 0.79)
     if p["id"] == "cor":
-        tex = os.path.join(ROOT, "assets", "coraessens")
-        return {f: Image.open(os.path.join(tex, f"{f}.jpg")) for f in ("front", "right", "top")}, (1, 1.444, 1)
+        tex = os.path.join(ROOT, "assets", "kardensa")
+        return {f: Image.open(os.path.join(tex, f"ficticio-{f}.jpg")) for f in ("front", "right", "top")}, (1, 1.444, 1)
     fs = bm.draw_faces(p)
     return {"front": fs["front"], "right": fs["right"], "top": fs["top"]}, (bm.W, bm.H, bm.D)
 
@@ -231,7 +230,7 @@ def specs_of(p):
 def footer(c, p, pal, page):
     c.setFont("Mont-M", 7)
     c.setFillColor(HexColor(pal["muted"]))
-    note = p["real"]["note"] if p.get("real") else "Producto, laboratorio y datos ficticios para el prototipo académico Multi LAB. Textos de ejemplo: no son indicaciones aprobadas."
+    note = "Producto, laboratorio y datos ficticios para el prototipo académico Multi LAB. Textos de ejemplo: no son indicaciones aprobadas."
     y = 22
     for ln in wrap(c, note + " La app no vende ni entrega medicamentos.", "Mont-M", 7, PW - 2 * M - 60):
         c.drawString(M, y + 9, ln)
@@ -242,7 +241,7 @@ def footer(c, p, pal, page):
 # ---------- páginas ----------
 def page_cover(c, p, pal):
     info = p.get("info") or {}
-    real = bool(p.get("info"))  # productos reales con permiso (CORAESSENS, PANCREOGEN, TEARSOFT, DEFEROL)
+    real = bool(p.get("info"))  # con textos del empaque (los 5 productos ficticios)
     name = info.get("name", p["name"])
     hero_h = 470
     top = PH - hero_h
@@ -272,7 +271,7 @@ def page_cover(c, p, pal):
     c.restoreState()
     if p["id"] == "pan":
         # frasco 360° (cuadro de frente del modelo con la etiqueta fotografiada)
-        bottle = Image.open(os.path.join(ROOT, "assets", "pancreogen", "frente.png")).convert("RGBA")
+        bottle = Image.open(os.path.join(ROOT, "assets", "pancriva", "ficticio-frente.png")).convert("RGBA")
         bh = 300
         bw = bh * bottle.width / bottle.height
         c.drawImage(png(bottle), PW / 2 - bw / 2 + 120, PH - 52 - bh, bw, bh, mask="auto")
@@ -288,7 +287,7 @@ def page_cover(c, p, pal):
     c.setFillColor(white)
     c.roundRect(M - 6, PH - 58, 112, 32, 16, fill=1, stroke=0)
     c.drawImage(logo, M + 4, PH - 53, 92, 92 * lh / lw, mask="auto")
-    chip = "Producto real · con permiso del laboratorio" if real else "Producto ficticio · prototipo académico"
+    chip = "Producto ficticio · prototipo académico"
     cw = c.stringWidth(chip, "Mont-S", 8.5) + 14
     pill(c, PW - M - cw, PH - 50, chip, "#FFFFFF", pal["main"])
     # texto de la portada
@@ -352,7 +351,7 @@ def page_cover(c, p, pal):
 
 def page_detail(c, p, pal):
     info = p.get("info") or {}
-    real = bool(p.get("info"))  # productos reales con permiso (CORAESSENS, PANCREOGEN, TEARSOFT, DEFEROL)
+    real = bool(p.get("info"))  # con textos del empaque (los 5 productos ficticios)
     c.setFillColor(white)
     c.rect(0, 0, PW, PH, fill=1, stroke=0)
     # cabecera
@@ -393,10 +392,10 @@ def page_detail(c, p, pal):
         c.setFillColor(HexColor(pal["main"]))
         c.circle(x2 + 21, yy + 3, 4, fill=1, stroke=0)
         yy = para(c, x2 + 32, yy, t, "Mont-R", 9, col_w - 44, pal["ink"], 12.5) - 6
-    para(c, x2 + 16, yy - 2, ("Texto impreso en el empaque." if real else "Información general de ejemplo.") + " Consulte siempre la documentación oficial del producto.", "Mont-M", 7, col_w - 30, pal["muted"], 9)
+    para(c, x2 + 16, yy - 2, ("Texto del empaque de demostración." if real else "Información general de ejemplo.") + " Consulte siempre la documentación oficial del producto.", "Mont-M", 7, col_w - 30, pal["muted"], 9)
     y = min(y, y0 - av_h + 18) - 34
 
-    # tablas del empaque (CORAESSENS) o datos y usos (ficticios)
+    # tablas del empaque o datos y usos
     if real:
         cards = {cd["id"]: cd for cd in info["cards"]}
         tables = [cards[k] for k in info.get("tables", ["composicion", "nutricional"])]
@@ -429,7 +428,7 @@ def page_detail(c, p, pal):
             if len(head) > 2 and head[2]:
                 c.drawRightString(x + col_w, ty, head[2])
             ty -= 14
-        fs, ld = (8.8, 11.5) if len(tb["rows"]) <= 9 else (8.0, 10.2)  # tablas largas (PANCREOGEN): letra un poco menor
+        fs, ld = (8.8, 11.5) if len(tb["rows"]) <= 9 else (8.0, 10.2)  # tablas largas (PANCRIVA): letra un poco menor
         for row in tb["rows"]:
             val = row.get("value", "")
             extra = row.get("extra")
@@ -470,7 +469,7 @@ def page_detail(c, p, pal):
         c.setFillColor(HexColor(pal["ink"]))
         c.drawString(M, y, "Fabricante")
         y = para(c, M, y - 16, fab["body"], "Mont-R", 8.5, PW - 2 * M, pal["ink"], 12)
-        # (en PANCREOGEN el pie trae el registro y el contenido neto)
+        # (en PANCRIVA el pie trae el registro y el contenido neto)
         y = para(c, M, y - 2, fab.get("foot", ""), "Mont-M", 8, PW - 2 * M, pal["muted"], 11) - 10
 
     # realidad aumentada con la tarjeta de este producto

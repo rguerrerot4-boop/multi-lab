@@ -1,6 +1,6 @@
-// Caja fotografiada en 3D (TEARSOFT y DEFEROL). En la web se dibuja con three.js (src/lib/boxGL.ts): se gira con el
+// Caja fotografiada en 3D (LUBRAVIS y SOLDEVA). En la web se dibuja con three.js (src/lib/boxGL.ts): se gira con el
 // dedo, flota con gotas o cápsulas alrededor, gira sola hasta una cara y se despliega en su troquel. En la app nativa
-// (o si WebGL falla) se usa la caja con fotos de CORAESSENS (PhotoBox3D), que también se gira con el dedo y muestra
+// (o si WebGL falla) se usa la caja con fotos de KARDENSA (PhotoBox3D), que también se gira con el dedo y muestra
 // una cara; el troquel se muestra plano (BoxNet).
 import { useEffect, useRef, useState } from 'react';
 import { Image, Platform, View, type ImageSourcePropType } from 'react-native';
@@ -41,7 +41,7 @@ export function TearBox({
   /** 1 = armada, 0 = desplegada */
   fold?: number;
   drops?: boolean;
-  /** cápsulas blandas alrededor (DEFEROL) */
+  /** cápsulas blandas alrededor (SOLDEVA) */
   capsules?: boolean;
   /** color y número de las cápsulas (p. ej. '#E9A8C8') */
   capsuleColor?: string;

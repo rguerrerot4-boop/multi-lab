@@ -8,7 +8,7 @@ import { HotspotCard, Product3D } from '@/components/Product3D';
 import { goBack } from '@/components/ui';
 import { productById } from '@/data/mock';
 import { useReduceMotion } from '@/components/showcase';
-import { BottleViewer } from '@/screens/FichaPancreogen';
+import { BottleViewer } from '@/screens/FichaPancriva';
 import { useMine } from '@/store/AppStore';
 import { colors, font, radius, space } from '@/theme';
 

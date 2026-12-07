@@ -1,9 +1,9 @@
 [
   {
     "id": "cor",
-    "name": "CORAESSENS",
-    "lab": "Nutrabiotics",
-    "labFull": "Nutrabiotics",
+    "name": "KARDENSA",
+    "lab": "Bioandes",
+    "labFull": "Bioandes",
     "category": "Suplementos",
     "form": "Cápsulas · caja de 9 (muestra)",
     "component": "Polvo liofilizado de corazón bovino",
@@ -66,22 +66,19 @@
         "text": "Piridoxal-5-fosfato 25 mg."
       }
     ],
-    "real": {
-      "note": "Producto real de Nutrabiotics, mostrado con permiso del laboratorio. Información tomada del empaque de la muestra."
-    },
     "sizeCm": {
       "w": 3.6,
       "h": 5.2,
       "d": 3.6
     },
     "info": {
-      "name": "CORAESSENS",
-      "mark": "CORAESSENS®",
-      "lab": "Nutrabiotics",
-      "labLine": "Nutrabiotics · con•ciencia nutricional",
-      "disclaimer": "Producto real de Nutrabiotics, mostrado con permiso del laboratorio. La información está tomada del empaque de la muestra y no reemplaza su ficha técnica.",
-      "arTitle": "CORAESSENS · muestra médica",
-      "arId": "cor",
+      "name": "KARDENSA",
+      "mark": "KARDENSA",
+      "lab": "Bioandes",
+      "labLine": "Bioandes · laboratorio ficticio",
+      "disclaimer": "Producto y laboratorio ficticios del prototipo académico Multi LAB. La información es de demostración y no reemplaza un inserto ni una ficha técnica.",
+      "arTitle": "KARDENSA · producto ficticio",
+      "arId": "cor-f",
       "formula": "Fórmula a base de corazón bovino liofilizado, magnesio, metilcobalamina, piridoxal-5-fosfato y L-5 MTHF",
       "badges": [
         "9 cápsulas",
@@ -92,7 +89,7 @@
       "cards": [
         {
           "id": "frente",
-          "title": "CORAESSENS",
+          "title": "KARDENSA",
           "kicker": "Frente",
           "face": "front",
           "tone": "red",
@@ -226,12 +223,11 @@
         },
         {
           "id": "fabricante",
-          "title": "Fabricante",
+          "title": "Laboratorio",
           "kicker": "Reverso",
           "face": "back",
           "tone": "red",
-          "body": "Fabricado por C.I. Laboratorios Improfarme S.A.S., Bogotá D.C., Colombia, para NUTRABIOTICS S.A.S. Importado y distribuido en Ecuador por Moléculas Biológicas Biomolec Cía. Ltda., Quito, Ecuador. Notificación sanitaria 10537-ALE-0619.",
-          "foot": "Lote de la muestra fotografiada: 25-211 · Fab. oct-2025 · Exp. oct-2027."
+          "body": "Bioandes es un laboratorio ficticio del prototipo académico Multi LAB."
         },
         {
           "id": "tapas",
@@ -239,16 +235,16 @@
           "kicker": "Extremos",
           "face": "top",
           "tone": "purple",
-          "body": "Logotipo de Nutrabiotics en ambos extremos de la caja."
+          "body": "Nombre del laboratorio ficticio en ambos extremos de la caja."
         }
       ]
     }
   },
   {
     "id": "pan",
-    "name": "PANCREOGEN",
-    "lab": "Nutrabiotics",
-    "labFull": "Nutrabiotics",
+    "name": "PANCRIVA",
+    "lab": "Bioandes",
+    "labFull": "Bioandes",
     "category": "Suplementos",
     "form": "Cápsulas · frasco de 90",
     "component": "Polvo liofilizado de páncreas bovino",
@@ -310,22 +306,19 @@
         "text": "15,39 mg por porción diaria (103 %VDR)."
       }
     ],
-    "real": {
-      "note": "Producto real de Nutrabiotics, mostrado con permiso del laboratorio. Información tomada del frasco."
-    },
     "sizeCm": {
       "w": 4,
       "h": 12.4,
       "d": 4
     },
     "info": {
-      "name": "PANCREOGEN",
-      "mark": "PANCREOGEN®",
-      "lab": "Nutrabiotics",
-      "labLine": "Nutrabiotics · con ciencia nutricional",
-      "disclaimer": "Producto real de Nutrabiotics, mostrado con permiso del laboratorio. La información está tomada del frasco y no reemplaza su ficha técnica.",
-      "arTitle": "PANCREOGEN · Nutrabiotics",
-      "arId": "pan",
+      "name": "PANCRIVA",
+      "mark": "PANCRIVA",
+      "lab": "Bioandes",
+      "labLine": "Bioandes · laboratorio ficticio",
+      "disclaimer": "Producto y laboratorio ficticios del prototipo académico Multi LAB. La información es de demostración y no reemplaza un inserto ni una ficha técnica.",
+      "arTitle": "PANCRIVA · producto ficticio",
+      "arId": "pan-f",
       "formula": "Fórmula a base de menudo (páncreas) bovino liofilizado, vitaminas y minerales esenciales",
       "badges": [
         "90 cápsulas",
@@ -446,17 +439,17 @@
         {
           "id": "fabricante",
           "title": "Fabricante",
-          "body": "Fabricado por Laboratorios Quipropharma S.A.S., Bogotá D.C., Colombia, Carrera 22 # 164-42, para Nutrabiotics S.A.S. Importado y distribuido en Ecuador por Moléculas Biológicas Biomolec Cía. Ltda., Av. Eugenio Espejo #2410 y Rincón del Valle, Quito, Ecuador.",
-          "foot": "Notificación Sanitaria 10846-ALE-0819. Contenido neto: 48,3 g (90 cápsulas de 537,56 mg)."
+          "body": "Producto y laboratorio ficticios (Bioandes) del prototipo académico Multi LAB.",
+          "foot": "Sin registro sanitario (producto ficticio). Contenido neto: 48,3 g (90 cápsulas de 537,56 mg)."
         }
       ]
     }
   },
   {
     "id": "tea",
-    "name": "TEARSOFT",
-    "lab": "Procaps",
-    "labFull": "Procaps",
+    "name": "LUBRAVIS",
+    "lab": "Bioandes",
+    "labFull": "Bioandes",
     "category": "Oftalmología",
     "form": "Solución oftálmica · frasco de 3 mL",
     "component": "Carboximetilcelulosa sódica",
@@ -505,22 +498,19 @@
         "text": "1 o 2 gotas en el ojo afectado cuantas veces al día sea necesario."
       }
     ],
-    "real": {
-      "note": "Producto real de Procaps, mostrado con permiso del laboratorio. Información tomada de la caja."
-    },
     "sizeCm": {
       "w": 2.7,
       "h": 5.3,
       "d": 2.2
     },
     "info": {
-      "name": "TEARSOFT",
-      "mark": "Tearsoft®",
-      "lab": "Procaps",
-      "labLine": "Procaps · solución oftálmica",
-      "disclaimer": "Producto real de Procaps, mostrado con permiso del laboratorio. La información está tomada de la caja de la muestra médica y no reemplaza su inserto.",
-      "arTitle": "TEARSOFT · Procaps",
-      "arId": "tea",
+      "name": "LUBRAVIS",
+      "mark": "Lubravis",
+      "lab": "Bioandes",
+      "labLine": "Bioandes · laboratorio ficticio",
+      "disclaimer": "Producto y laboratorio ficticios del prototipo académico Multi LAB. La información es de demostración y no reemplaza un inserto ni una ficha técnica.",
+      "arTitle": "LUBRAVIS · producto ficticio",
+      "arId": "tea-f",
       "formula": "Solución oftálmica · carboximetilcelulosa sódica 5 mg/mL",
       "badges": [
         "Solución oftálmica",
@@ -603,9 +593,9 @@
   },
   {
     "id": "def",
-    "name": "DEFEROL",
-    "lab": "Procaps",
-    "labFull": "Procaps",
+    "name": "SOLDEVA",
+    "lab": "Bioandes",
+    "labFull": "Bioandes",
     "category": "Vitaminas",
     "form": "Cápsula blanda · 1 cápsula",
     "component": "Vitamina D3",
@@ -657,22 +647,19 @@
         "text": "1 cápsula semanal. Puede tomarse independientemente de las comidas."
       }
     ],
-    "real": {
-      "note": "Producto real de Procaps, mostrado con permiso del laboratorio. Información tomada de la caja."
-    },
     "sizeCm": {
       "w": 7,
       "h": 4.3,
       "d": 1.45
     },
     "info": {
-      "name": "DEFEROL",
-      "mark": "Deferol®",
-      "lab": "Procaps",
-      "labLine": "Procaps · vitamina D3",
-      "disclaimer": "Producto real de Procaps, mostrado con permiso del laboratorio. La información está tomada de la caja de la muestra médica y no reemplaza su inserto.",
-      "arTitle": "DEFEROL · Procaps",
-      "arId": "def",
+      "name": "SOLDEVA",
+      "mark": "Soldeva",
+      "lab": "Bioandes",
+      "labLine": "Bioandes · laboratorio ficticio",
+      "disclaimer": "Producto y laboratorio ficticios del prototipo académico Multi LAB. La información es de demostración y no reemplaza un inserto ni una ficha técnica.",
+      "arTitle": "SOLDEVA · producto ficticio",
+      "arId": "def-f",
       "formula": "Vitamina D3 7000 U.I. · cápsula blanda de gelatina",
       "badges": [
         "Vitamina D3",
@@ -737,7 +724,7 @@
         {
           "id": "fabricante",
           "title": "Fabricante",
-          "body": "Elaborado por PROCAPS S.A. Barranquilla – Colombia. Registro Sanitario No. INVIMA 2016 M-0017090 Colombia. Importado y Distribuido por RODDOME PHARMACEUTICAL S.A. (Quito- Ecuador). Registro Sanitario No. 5725-MEE-1220 Ecuador.",
+          "body": "Laboratorio Bioandes (ficticio). Sin registro sanitario (producto ficticio). Prototipo académico Multi LAB. ",
           "foot": "VENTA LIBRE. MANTÉNGASE FUERA DEL ALCANCE DE LOS NIÑOS. CONSÉRVESE A TEMPERATURA NO MAYOR A 30°C. EN SU ENVASE Y EMPAQUE ORIGINAL."
         }
       ]
@@ -745,9 +732,9 @@
   },
   {
     "id": "vit",
-    "name": "VITYBELL",
-    "lab": "Procaps",
-    "labFull": "Procaps",
+    "name": "FLORIVA",
+    "lab": "Bioandes",
+    "labFull": "Bioandes",
     "category": "Suplementos",
     "form": "Cápsula blanda · 5 cápsulas",
     "component": "Biotina, ácido pantoténico, nicotinamida, zinc, cobre, selenio, riboflavina y piridoxina",
@@ -801,22 +788,19 @@
         "text": "200 µg por porción (285.7% VDR)."
       }
     ],
-    "real": {
-      "note": "Producto real de Procaps, mostrado con permiso del laboratorio. Información tomada de la caja."
-    },
     "sizeCm": {
       "w": 7,
       "h": 4.3,
       "d": 1.4
     },
     "info": {
-      "name": "VITYBELL",
-      "mark": "Vitybell®",
-      "lab": "Procaps",
-      "labLine": "Grupo Procaps · suplemento alimenticio",
-      "disclaimer": "Producto real de Procaps, mostrado con permiso del laboratorio. La información está tomada de la caja de la muestra gratuita.",
-      "arTitle": "VITYBELL · Procaps",
-      "arId": "vit",
+      "name": "FLORIVA",
+      "mark": "Floriva",
+      "lab": "Bioandes",
+      "labLine": "Bioandes · laboratorio ficticio",
+      "disclaimer": "Producto y laboratorio ficticios del prototipo académico Multi LAB. La información es de demostración y no reemplaza un inserto ni una ficha técnica.",
+      "arTitle": "FLORIVA · producto ficticio",
+      "arId": "vit-f",
       "formula": "Suplemento alimenticio en cápsula blanda a base de Biotina + Ácido Pantoténico + Nicotinamida + Zinc + Cobre + Selenio + Riboflavina + Piridoxina",
       "badges": [
         "Suplemento alimenticio",
@@ -902,7 +886,7 @@
         {
           "id": "fabricante",
           "title": "Fabricante",
-          "body": "Fabricado por PROCAPS S.A. Calle 80 No. 78B-201. Barranquilla – Colombia. INDUSTRIA COLOMBIANA. Notificación Sanitaria No. 14758-ALE-0121 Ecuador. Importado/Distribuido por: RODDOME PHARMACEUTICAL S.A., Dirección: Avenida 6 de Diciembre N 32-594 E Ignacio Bossano, Quito, Ecuador.",
+          "body": "Laboratorio Bioandes (ficticio). Sin registro sanitario (producto ficticio). Prototipo académico Multi LAB.",
           "foot": "Muestra gratuita. Contiene soya (ver el listado de ingredientes en el reverso de la caja)."
         }
       ]

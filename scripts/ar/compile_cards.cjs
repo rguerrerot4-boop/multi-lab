@@ -1,7 +1,7 @@
 // Compila los paneles de public/ar-tarjeta/objetivos en el archivo de objetivos de MindAR (tarjetas.mind).
 // El compilador de MindAR funciona en el navegador, así que se ejecuta en Chromium con Playwright.
 //
-// Uso (después de python3 scripts/ar/build_cards.py):
+// Uso:
 //   npm pack mind-ar@1.2.5 && tar xzf mind-ar-1.2.5.tgz        (deja la carpeta package/ con dist/)
 //   NODE_PATH=<carpeta con playwright> node scripts/ar/compile_cards.cjs <ruta a package/dist de mind-ar>
 const fs = require('fs');

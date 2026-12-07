@@ -1,8 +1,7 @@
 // Datos simulados para el prototipo académico Multi LAB.
 // Las personas, consultorios y ubicaciones son FICTICIOS.
-// Los 5 productos del catálogo son reales y se muestran con permiso de su laboratorio:
-// CORAESSENS y PANCREOGEN (Nutrabiotics) y TEARSOFT, DEFEROL y VITYBELL (Procaps).
-// Su texto está tomado del empaque; no se agregan indicaciones que no estén impresas.
+// Los 5 productos del catálogo (KARDENSA, PANCRIVA, LUBRAVIS, SOLDEVA y FLORIVA) y su laboratorio (Bioandes)
+// también son ficticios. Su texto es el de su empaque de demostración; no se agregan indicaciones.
 
 import type { ComponentProps } from 'react';
 import type { Ionicons } from '@expo/vector-icons';
@@ -85,10 +84,10 @@ export interface Product {
   hotspots?: Hotspot[];
   keywords?: string[]; // palabras con las que el médico puede encontrarlo (descriptivas, no indicaciones)
   areas: Area[]; // especialidades a las que el visitador lleva la información (demostración)
-  /** producto real mostrado con permiso del laboratorio (texto tomado del empaque) */
+  /** nota propia del producto (ya no se usa: todos son ficticios) */
   real?: { note: string };
   /** caja 3D con las fotos del empaque (vitrina 3D) */
-  photo?: { textures: BoxTextures; dims: { w: number; h: number; d: number }; vitrina: string; /** fondo de su miniatura (colores del empaque); si no hay, los de CORAESSENS */ bg?: [string, string] };
+  photo?: { textures: BoxTextures; dims: { w: number; h: number; d: number }; vitrina: string; /** fondo de su miniatura (colores del empaque); si no hay, los de KARDENSA */ bg?: [string, string] };
   /** frasco fotografiado en 360° (cuadros renderizados del modelo 3D), con su propio catálogo */
   bottle?: { frames: ImageSourcePropType[]; framesFicticio: ImageSourcePropType[]; thumb: ImageSourcePropType; thumbFicticio: ImageSourcePropType; /** modelo .glb animado (la web lo dibuja en 3D real) */ model?: string; modelFicticio?: string };
   arTitle?: string; // título en el visor AR del teléfono
@@ -102,24 +101,23 @@ export interface Product {
 /** "Laboratorio (ficticio)" o el nombre real si el producto es real */
 export const labLabel = (p: Pick<Product, 'lab' | 'real'>) => (p.real ? p.lab : `${p.lab} (ficticio)`);
 /** Aviso corto para el producto */
-export const productNote = (p: Pick<Product, 'real'>) => (p.real ? 'Producto real · con permiso del laboratorio' : 'Producto ficticio');
+export const productNote = (p: Pick<Product, 'real'>) => (p.real ? 'Producto de demostración' : 'Producto ficticio');
 
 export type Area = 'Dermatología' | 'Oftalmología' | 'Medicina general';
 
-// ---------- Laboratorios (reales, con permiso) ----------
+// ---------- Laboratorio (ficticio) ----------
 export interface Lab {
   id: string;
   name: string; // nombre corto, igual a Product.lab
   full: string;
-  real?: boolean; // laboratorio real (con permiso), no ficticio
+  real?: boolean; // ya no se usa: el laboratorio es ficticio
   repId: string; // visitador asignado en la demo
   tagline: string;
   hue: string;
 }
 export const labs: Lab[] = [
-  // laboratorios reales: sus productos se muestran con permiso (en la demo los atiende el visitador Juan Carlos Mieles)
-  { id: 'nutrabiotics', name: 'Nutrabiotics', full: 'Nutrabiotics', repId: 'v1', tagline: 'Suplementos · producto real con permiso', hue: '#C9262F', real: true }, // rojo del empaque (packColors.coraessens.red)
-  { id: 'procaps', name: 'Procaps', full: 'Procaps', repId: 'v1', tagline: 'Oftalmología, vitamina D3 y suplementos · productos reales con permiso', hue: '#32316C', real: true }, // azul de la caja de TEARSOFT (packColors.tearsoft.navy)
+  // laboratorio ficticio de la demo: sus productos los atiende el visitador Juan Carlos Mieles
+  { id: 'bioandes', name: 'Bioandes', full: 'Bioandes', repId: 'v1', tagline: 'Laboratorio ficticio · suplementos, vitamina D3 y oftalmología', hue: '#1E7F8C' },
 ];
 export const labByName = (name: string) => labs.find((l) => l.name === name);
 export const labOfRep = (repId: string) => labs.find((l) => l.repId === repId);
@@ -132,9 +130,9 @@ export const repProducts = (repId: string) => products.filter((p) => labs.some((
 export const areaOf = (title: string): Area =>
   /oftalm/i.test(title) ? 'Oftalmología' : /dermat/i.test(title) ? 'Dermatología' : 'Medicina general';
 
-// Puntos del visor 3D de CORAESSENS, con el texto impreso en cada cara
+// Puntos del visor 3D de KARDENSA, con el texto impreso en cada cara
 const realSpots: Hotspot[] = [
-  { face: 'front', u: 0.9, v: 0.2, title: 'CORAESSENS®', text: 'Fórmula a base de corazón bovino liofilizado, magnesio, metilcobalamina, piridoxal-5-fosfato y L-5 MTHF. 9 cápsulas.' },
+  { face: 'front', u: 0.9, v: 0.2, title: 'KARDENSA', text: 'Fórmula a base de corazón bovino liofilizado, magnesio, metilcobalamina, piridoxal-5-fosfato y L-5 MTHF. 9 cápsulas.' },
   { face: 'front', u: 0.5, v: 0.93, title: 'Muestra médica', text: 'Muestra · prohibida su venta.' },
   { face: 'left', u: 0.5, v: 0.1, title: 'Modo de empleo', text: 'Vía oral: adultos mayores a 18 años tomar 1 cápsula 3 veces al día, con cada comida.' },
   { face: 'left', u: 0.5, v: 0.45, title: 'Composición por cápsula', text: 'Corazón bovino liofilizado 275 mg · óxido de magnesio 145 mg · piridoxal-5-fosfato 25 mg · palmitato de ascorbilo 10 mg · metilcobalamina 650 mcg · L-5 metiltetrahidrofolato-calcio 326 mcg.' },
@@ -143,28 +141,28 @@ const realSpots: Hotspot[] = [
   { face: 'back', u: 0.4, v: 0.82, title: 'Lote de la muestra', text: 'LOT 25-211 · FAB oct-2025 · EXP oct-2027.' },
 ];
 
-// puntos de la caja de TEARSOFT (texto tomado de la caja)
+// puntos de la caja de LUBRAVIS (texto tomado de la caja)
 const teaSpots: Hotspot[] = [
   { face: 'front', u: 0.5, v: 0.24, title: 'Muestra médica', text: 'Muestra médica prohibida su venta. 3 mL · solución oftálmica.' },
-  { face: 'front', u: 0.55, v: 0.88, title: 'TEARSOFT®', text: 'Procaps. Carboximetilcelulosa sódica 5 mg/mL.' },
+  { face: 'front', u: 0.55, v: 0.88, title: 'LUBRAVIS', text: 'Bioandes. Carboximetilcelulosa sódica 5 mg/mL.' },
   { face: 'left', u: 0.5, v: 0.12, title: 'Composición', text: 'Cada mL de solución oftálmica contiene: carboximetilcelulosa sódica 5 mg.' },
   { face: 'left', u: 0.5, v: 0.3, title: 'Dosificación', text: '1 o 2 gotas en el ojo afectado cuantas veces al día sea necesario. 1 mL = 20 gotas.' },
   { face: 'left', u: 0.5, v: 0.62, title: 'Advertencias', text: 'Para evitar contaminación no toque ni ponga en contacto la punta del dispensador con la zona afectada.' },
 ];
 
-// puntos de la caja de DEFEROL (texto tomado de la caja)
+// puntos de la caja de SOLDEVA (texto tomado de la caja)
 const defSpots: Hotspot[] = [
   { face: 'front', u: 0.26, v: 0.17, title: 'Muestra médica', text: 'Muestra médica prohibida su venta.' },
-  { face: 'front', u: 0.68, v: 0.6, title: 'DEFEROL®', text: 'Vitamina D3 7000 U.I. · 1 cápsula blanda de gelatina.' },
+  { face: 'front', u: 0.68, v: 0.6, title: 'SOLDEVA', text: 'Vitamina D3 7000 U.I. · 1 cápsula blanda de gelatina.' },
   { face: 'back', u: 0.25, v: 0.12, title: 'Composición', text: 'Cada cápsula blanda contiene: Vitamina D3 7000 U.I.; Excipientes: c.s.' },
   { face: 'back', u: 0.25, v: 0.24, title: 'Dosificación', text: '1 cápsula semanal. Consumo máximo: 2 cápsulas semanales.' },
   { face: 'back', u: 0.5, v: 0.33, title: 'Indicaciones', text: 'Tratamiento de la deficiencia de Vitamina D (suero 25 (OH) D < 25 nmol/L). Prevención de la deficiencia de Vitamina D en pacientes de alto riesgo.' },
   { face: 'back', u: 0.25, v: 0.9, title: 'Conservación', text: 'Consérvese a temperatura no mayor a 30 °C en su envase y empaque original.' },
 ];
 
-// puntos de la caja de VITYBELL (texto tomado de la caja)
+// puntos de la caja de FLORIVA (texto tomado de la caja)
 const vitSpots: Hotspot[] = [
-  { face: 'front', u: 0.47, v: 0.25, title: 'VITYBELL®', text: 'Suplemento alimenticio en cápsula blanda a base de: Biotina + Ácido Pantoténico + Nicotinamida + Zinc + Cobre + Selenio + Riboflavina + Piridoxina.' },
+  { face: 'front', u: 0.47, v: 0.25, title: 'FLORIVA', text: 'Suplemento alimenticio en cápsula blanda a base de: Biotina + Ácido Pantoténico + Nicotinamida + Zinc + Cobre + Selenio + Riboflavina + Piridoxina.' },
   { face: 'front', u: 0.2, v: 0.86, title: 'Contenido neto', text: 'Contenido Neto: 4.050 g (5 Cápsulas blandas x 0.810 g/Cápsula). Muestra gratuita.' },
   { face: 'back', u: 0.5, v: 0.15, title: 'Información nutricional', text: 'Porción: 1 Cápsula blanda (0.810 g). Biotina 900 µg (300% VDR) · Zinc 20 mg (133.33% VDR) · Selenio 200 µg (285.7% VDR).' },
   { face: 'back', u: 0.4, v: 0.72, title: 'Modo de uso', text: 'Vía oral. Tomar una (1) cápsula al día. Consumo máximo diario: 1 cápsula en 24 horas. Adultos mayores de 18 años.' },
@@ -239,10 +237,10 @@ export const deliveredTotal = (r?: VisitReport, kind?: DeliveryKind) =>
 
 // Datos de contexto de cada profesional (ficticios) para la vista de visita
 export const DOCTOR_INFO: Record<string, { hours: string; prefers: string; patients: string; tip: string }> = {
-  m1: { hours: 'Lun a vie · 14:00 a 19:00', prefers: 'Visitas cortas, máximo 10 min', patients: 'Consulta de cabello, uñas y piel', tip: 'Le interesa el material de VITYBELL para la sala de espera.' },
-  m2: { hours: 'Lun a sáb · 08:00 a 13:00', prefers: 'Material visual y digital', patients: 'Consulta de oftalmología', tip: 'Prefiere recibir la ficha de TEARSOFT por chat antes de la visita.' },
+  m1: { hours: 'Lun a vie · 14:00 a 19:00', prefers: 'Visitas cortas, máximo 10 min', patients: 'Consulta de cabello, uñas y piel', tip: 'Le interesa el material de FLORIVA para la sala de espera.' },
+  m2: { hours: 'Lun a sáb · 08:00 a 13:00', prefers: 'Material visual y digital', patients: 'Consulta de oftalmología', tip: 'Prefiere recibir la ficha de LUBRAVIS por chat antes de la visita.' },
   m3: { hours: 'Mar y jue · 09:00 a 16:00', prefers: 'Visitas con cita previa', patients: 'Medicina familiar', tip: 'Pidió reprogramar visitas con un día de aviso. Le interesan los suplementos.' },
-  m4: { hours: 'Lun a vie · 15:00 a 20:00', prefers: 'Información técnica detallada', patients: 'Dermatología clínica', tip: 'Tiene una solicitud de información técnica de VITYBELL abierta.' },
+  m4: { hours: 'Lun a vie · 15:00 a 20:00', prefers: 'Información técnica detallada', patients: 'Dermatología clínica', tip: 'Tiene una solicitud de información técnica de FLORIVA abierta.' },
 };
 
 // Kit de material de demostración del visitador (cantidades iniciales ficticias)
@@ -312,8 +310,8 @@ export const people: Person[] = [
     name: 'Juan Carlos Mieles',
     initials: 'JM',
     role: 'visitador',
-    title: 'Visitador médico · Nutrabiotics y Procaps',
-    org: 'Nutrabiotics · Procaps',
+    title: 'Visitador médico · Bioandes',
+    org: 'Bioandes (ficticio)',
     email: 'juancarlos.mieles@demo-multilab.ec',
     phone: '+593 98 000 0202',
     city: 'Guayaquil',
@@ -355,15 +353,15 @@ export const people: Person[] = [
 
 export const DEMO_USER: Record<Role, string> = { medico: 'm1', visitador: 'v1' };
 
-// ---------- Productos (reales, con permiso del laboratorio) ----------
+// ---------- Productos (ficticios, laboratorio Bioandes) ----------
 export const categories = ['Todos', 'Suplementos', 'Vitaminas', 'Oftalmología'];
 
 export const products: Product[] = [
   {
-    // PRODUCTO REAL (con permiso de Nutrabiotics). Todo el texto está tomado del empaque de la muestra.
+    // PRODUCTO FICTICIO (laboratorio Bioandes). Todo el texto está tomado del empaque de la muestra.
     id: 'cor',
-    name: 'CORAESSENS',
-    lab: 'Nutrabiotics',
+    name: 'KARDENSA',
+    lab: 'Bioandes',
     category: 'Suplementos',
     form: 'Cápsulas · caja de 9 (muestra)',
     component: 'Polvo liofilizado de corazón bovino',
@@ -387,11 +385,10 @@ export const products: Product[] = [
       { title: 'Presentación', body: 'Caja de 9 cápsulas de 580,48 mg. Contenido neto 5,22 g. Muestra · prohibida su venta.', icon: 'cube-outline' },
     ],
     icon: 'nutrition-outline',
-    hue: '#C9262F', // rojo del empaque (packColors.coraessens.red)
+    hue: '#C9262F', // rojo del empaque (packColors.kardensa.red)
     isNew: true,
-    keywords: ['coraessens', 'nutrabiotics', 'suplemento', 'suplemento dietario', 'suplemento alimenticio', 'cápsulas', 'corazón', 'corazón bovino', 'liofilizado', 'magnesio', 'calcio', 'vitamina b12', 'b12', 'cobalamina', 'metilcobalamina', 'glóbulos rojos', 'vitamina b6', 'b6', 'piridoxal', 'folato', 'folacina', 'metilfolato', 'l-5 mthf', 'vitamina c', 'oral', 'adultos', 'muestra médica'],
+    keywords: ['kardensa', 'bioandes', 'suplemento', 'suplemento dietario', 'suplemento alimenticio', 'cápsulas', 'corazón', 'corazón bovino', 'liofilizado', 'magnesio', 'calcio', 'vitamina b12', 'b12', 'cobalamina', 'metilcobalamina', 'glóbulos rojos', 'vitamina b6', 'b6', 'piridoxal', 'folato', 'folacina', 'metilfolato', 'l-5 mthf', 'vitamina c', 'oral', 'adultos', 'muestra médica'],
     areas: ['Medicina general'], // especialidad a la que el visitador lleva la información (demostración; el empaque no la dirige a ninguna)
-    real: { note: 'Producto real de Nutrabiotics, mostrado con permiso del laboratorio. Información tomada del empaque de la muestra.' },
     specs: [
       { value: '9', label: 'Cápsulas por caja', note: 'Muestra · prohibida su venta' },
       { value: '3', label: 'Cápsulas al día', note: '1 cápsula con cada comida' },
@@ -405,14 +402,14 @@ export const products: Product[] = [
       { title: 'Vitamina B6', text: 'Piridoxal-5-fosfato 25 mg.' },
     ],
     // las fotos del empaque (photo) se agregan en src/data/vitrina.ts, que se carga en src/app/_layout.tsx
-    arTitle: 'CORAESSENS · muestra médica',
+    arTitle: 'KARDENSA · producto ficticio',
     sizeCm: { w: 3.6, h: 5.2, d: 3.6 },
   },
   {
-    // PRODUCTO REAL (con permiso de Nutrabiotics). Todo el texto está tomado del frasco (src/data/pancreogen-info.ts).
+    // PRODUCTO FICTICIO (laboratorio Bioandes). Todo el texto está tomado del frasco (src/data/pancriva-info.ts).
     id: 'pan',
-    name: 'PANCREOGEN',
-    lab: 'Nutrabiotics',
+    name: 'PANCRIVA',
+    lab: 'Bioandes',
     category: 'Suplementos',
     form: 'Cápsulas · frasco de 90',
     component: 'Polvo liofilizado de páncreas bovino',
@@ -436,11 +433,10 @@ export const products: Product[] = [
       { title: 'Presentación', body: 'Frasco de 90 cápsulas de 537,56 mg. Contenido neto 48,3 g. Porción diaria: 3 cápsulas; 30 porciones por envase.', icon: 'cube-outline' },
     ],
     icon: 'nutrition-outline',
-    hue: '#1F6B6E', // teal de la etiqueta (packColors.pancreogen.teal)
+    hue: '#1F6B6E', // teal de la etiqueta (packColors.pancriva.teal)
     isNew: true,
-    keywords: ['pancreogen', 'nutrabiotics', 'suplemento', 'suplemento dietario', 'suplemento alimenticio', 'cápsulas', 'frasco', 'páncreas', 'páncreas bovino', 'menudo', 'liofilizado', 'canela', 'vitaminas', 'minerales', 'vitamina d', 'vitamina d3', 'calcio', 'fósforo', 'vitamina c', 'biotina', 'zinc', 'cromo', 'manganeso', 'vanadio', 'oral', 'adultos'],
+    keywords: ['pancriva', 'bioandes', 'suplemento', 'suplemento dietario', 'suplemento alimenticio', 'cápsulas', 'frasco', 'páncreas', 'páncreas bovino', 'menudo', 'liofilizado', 'canela', 'vitaminas', 'minerales', 'vitamina d', 'vitamina d3', 'calcio', 'fósforo', 'vitamina c', 'biotina', 'zinc', 'cromo', 'manganeso', 'vanadio', 'oral', 'adultos'],
     areas: ['Medicina general'], // especialidad a la que el visitador lleva la información (demostración; el frasco no lo dirige a ninguna)
-    real: { note: 'Producto real de Nutrabiotics, mostrado con permiso del laboratorio. Información tomada del frasco.' },
     specs: [
       { value: '90', label: 'Cápsulas por frasco', note: 'Suplemento dietario' },
       { value: '3', label: 'Cápsulas al día', note: '1 cápsula 3 veces al día' },
@@ -453,15 +449,15 @@ export const products: Product[] = [
       { title: 'Manganeso', text: '8,25 mg por porción diaria (413 %VDR).' },
       { title: 'Zinc', text: '15,39 mg por porción diaria (103 %VDR).' },
     ],
-    // el frasco 360° (bottle) se agrega en src/data/pancreogen.ts, que se carga en src/app/_layout.tsx
-    arTitle: 'PANCREOGEN · Nutrabiotics',
+    // el frasco 360° (bottle) se agrega en src/data/pancriva.ts, que se carga en src/app/_layout.tsx
+    arTitle: 'PANCRIVA · producto ficticio',
     sizeCm: { w: 4, h: 12.4, d: 4 },
   },
   {
-    // PRODUCTO REAL (con permiso de Procaps). Todo el texto está tomado de la caja (src/data/tearsoft-info.ts).
+    // PRODUCTO FICTICIO (laboratorio Bioandes). Todo el texto está tomado de la caja (src/data/lubravis-info.ts).
     id: 'tea',
-    name: 'TEARSOFT',
-    lab: 'Procaps',
+    name: 'LUBRAVIS',
+    lab: 'Bioandes',
     category: 'Oftalmología',
     form: 'Solución oftálmica · frasco de 3 mL',
     component: 'Carboximetilcelulosa sódica',
@@ -486,11 +482,10 @@ export const products: Product[] = [
       { title: 'Presentación', body: 'Muestra médica: 1 frasco de 3 mL de solución oftálmica. Prohibida su venta.', icon: 'cube-outline' },
     ],
     icon: 'eye-outline',
-    hue: '#32316C', // azul del texto de la caja (packColors.tearsoft.navy)
+    hue: '#32316C', // azul del texto de la caja (packColors.lubravis.navy)
     isNew: true,
-    keywords: ['tearsoft', 'procaps', 'solución oftálmica', 'gotas', 'gotas para los ojos', 'colirio', 'ojo', 'ojos', 'ojo seco', 'oftálmica', 'oftalmología', 'carboximetilcelulosa', 'carboximetilcelulosa sódica', 'resequedad ocular', 'irritación ocular', 'picazón', 'ardor', 'viento', 'sol', 'lágrima', 'frasco', 'muestra médica'],
+    keywords: ['lubravis', 'bioandes', 'solución oftálmica', 'gotas', 'gotas para los ojos', 'colirio', 'ojo', 'ojos', 'ojo seco', 'oftálmica', 'oftalmología', 'carboximetilcelulosa', 'carboximetilcelulosa sódica', 'resequedad ocular', 'irritación ocular', 'picazón', 'ardor', 'viento', 'sol', 'lágrima', 'frasco', 'muestra médica'],
     areas: ['Oftalmología', 'Medicina general'], // especialidades a las que el visitador lleva la información (demostración)
-    real: { note: 'Producto real de Procaps, mostrado con permiso del laboratorio. Información tomada de la caja.' },
     specs: [
       { value: '3 mL', label: 'Solución oftálmica', note: '1 frasco · muestra médica' },
       { value: '5 mg', label: 'Por mL', note: 'Carboximetilcelulosa sódica' },
@@ -500,15 +495,15 @@ export const products: Product[] = [
       { title: 'Carboximetilcelulosa sódica', text: '5 mg en cada mL de solución oftálmica.' },
       { title: 'Dosificación', text: '1 o 2 gotas en el ojo afectado cuantas veces al día sea necesario.' },
     ],
-    // la caja con sus fotos (photo) se agrega en src/data/tearsoft.ts, que se carga en src/app/_layout.tsx
-    arTitle: 'TEARSOFT · Procaps',
+    // la caja con sus fotos (photo) se agrega en src/data/lubravis.ts, que se carga en src/app/_layout.tsx
+    arTitle: 'LUBRAVIS · producto ficticio',
     sizeCm: { w: 2.7, h: 5.3, d: 2.2 },
   },
   {
-    // PRODUCTO REAL (con permiso de Procaps). Todo el texto está tomado de la caja (src/data/deferol-info.ts).
+    // PRODUCTO FICTICIO (laboratorio Bioandes). Todo el texto está tomado de la caja (src/data/soldeva-info.ts).
     id: 'def',
-    name: 'DEFEROL',
-    lab: 'Procaps',
+    name: 'SOLDEVA',
+    lab: 'Bioandes',
     category: 'Vitaminas',
     form: 'Cápsula blanda · 1 cápsula',
     component: 'Vitamina D3',
@@ -534,11 +529,10 @@ export const products: Product[] = [
       { title: 'Presentación', body: 'Muestra médica: 1 cápsula blanda de gelatina. Prohibida su venta.', icon: 'cube-outline' },
     ],
     icon: 'sunny-outline',
-    hue: '#0E6A66', // turquesa oscuro de la caja (packColors.deferol.deep)
+    hue: '#0E6A66', // turquesa oscuro de la caja (packColors.soldeva.deep)
     isNew: true,
-    keywords: ['deferol', 'procaps', 'vitamina', 'vitaminas', 'vitamina d', 'vitamina d3', 'colecalciferol', '7000', '7000 u.i.', 'cápsula', 'cápsula blanda', 'gelatina', 'deficiencia de vitamina d', 'prevención', 'osteoporosis', 'semanal', 'una vez por semana', 'oral', 'muestra médica'],
+    keywords: ['soldeva', 'bioandes', 'vitamina', 'vitaminas', 'vitamina d', 'vitamina d3', 'colecalciferol', '7000', '7000 u.i.', 'cápsula', 'cápsula blanda', 'gelatina', 'deficiencia de vitamina d', 'prevención', 'osteoporosis', 'semanal', 'una vez por semana', 'oral', 'muestra médica'],
     areas: ['Medicina general'], // especialidad a la que el visitador lleva la información (demostración; la caja no lo dirige a ninguna)
-    real: { note: 'Producto real de Procaps, mostrado con permiso del laboratorio. Información tomada de la caja.' },
     specs: [
       { value: '7000', label: 'U.I. por cápsula', note: 'Vitamina D3' },
       { value: '1', label: 'Cápsula semanal', note: 'Vía oral' },
@@ -548,15 +542,15 @@ export const products: Product[] = [
       { title: 'Vitamina D3', text: '7000 U.I. en cada cápsula blanda.' },
       { title: 'Dosificación', text: '1 cápsula semanal. Puede tomarse independientemente de las comidas.' },
     ],
-    // la caja con sus fotos (photo) se agrega en src/data/deferol.ts, que se carga en src/app/_layout.tsx
-    arTitle: 'DEFEROL · Procaps',
+    // la caja con sus fotos (photo) se agrega en src/data/soldeva.ts, que se carga en src/app/_layout.tsx
+    arTitle: 'SOLDEVA · producto ficticio',
     sizeCm: { w: 7, h: 4.3, d: 1.45 },
   },
   {
-    // PRODUCTO REAL (con permiso de Procaps). Todo el texto está tomado de la caja (src/data/vitybell-info.ts).
+    // PRODUCTO FICTICIO (laboratorio Bioandes). Todo el texto está tomado de la caja (src/data/floriva-info.ts).
     id: 'vit',
-    name: 'VITYBELL',
-    lab: 'Procaps',
+    name: 'FLORIVA',
+    lab: 'Bioandes',
     category: 'Suplementos',
     form: 'Cápsula blanda · 5 cápsulas',
     component: 'Biotina, ácido pantoténico, nicotinamida, zinc, cobre, selenio, riboflavina y piridoxina',
@@ -577,11 +571,10 @@ export const products: Product[] = [
       { title: 'Modo de uso', body: 'Vía oral. Tomar una (1) cápsula al día. Consumo máximo diario: 1 cápsula en 24 horas. Adultos mayores de 18 años.', icon: 'time-outline' },
     ],
     icon: 'flower-outline',
-    hue: '#C2223F', // rojo del logotipo (packColors.vitybell.rose)
+    hue: '#C2223F', // rojo del logotipo (packColors.floriva.rose)
     isNew: true,
-    keywords: ['vitybell', 'procaps', 'suplemento', 'suplemento alimenticio', 'cabello', 'pelo', 'uñas', 'cabello y uñas', 'biotina', 'zinc', 'selenio', 'cobre', 'minerales', 'vitaminas', 'complejo b', 'nicotinamida', 'riboflavina', 'piridoxina', 'ácido pantoténico', 'cápsula blanda', 'una al día', 'muestra gratuita', 'adultos'],
+    keywords: ['floriva', 'bioandes', 'suplemento', 'suplemento alimenticio', 'cabello', 'pelo', 'uñas', 'cabello y uñas', 'biotina', 'zinc', 'selenio', 'cobre', 'minerales', 'vitaminas', 'complejo b', 'nicotinamida', 'riboflavina', 'piridoxina', 'ácido pantoténico', 'cápsula blanda', 'una al día', 'muestra gratuita', 'adultos'],
     areas: ['Dermatología', 'Medicina general'], // especialidades a las que el visitador lleva la información (demostración)
-    real: { note: 'Producto real de Procaps, mostrado con permiso del laboratorio. Información tomada de la caja.' },
     specs: [
       { value: '8', label: 'Componentes', note: 'Vitaminas y minerales del frente' },
       { value: '1', label: 'Cápsula al día', note: 'Vía oral · adultos' },
@@ -592,14 +585,14 @@ export const products: Product[] = [
       { title: 'Zinc', text: '20 mg por porción (133.33% VDR).' },
       { title: 'Selenio', text: '200 µg por porción (285.7% VDR).' },
     ],
-    // la caja con sus fotos (photo) se agrega en src/data/vitybell.ts, que se carga en src/app/_layout.tsx
-    arTitle: 'VITYBELL · Procaps',
+    // la caja con sus fotos (photo) se agrega en src/data/floriva.ts, que se carga en src/app/_layout.tsx
+    arTitle: 'FLORIVA · producto ficticio',
     sizeCm: { w: 7, h: 4.3, d: 1.4 },
   },
 ];
 
 products.forEach((p) => {
-  // cada producto real tiene los suyos (PANCREOGEN usa los puntos de su frasco, en su propio catálogo)
+  // cada producto tiene los suyos (PANCRIVA usa los puntos de su frasco, en su propio catálogo)
   p.hotspots = p.id === 'cor' ? realSpots : p.id === 'tea' ? teaSpots : p.id === 'def' ? defSpots : p.id === 'vit' ? vitSpots : [];
 });
 
@@ -614,7 +607,7 @@ export const visits: Visit[] = [
     address: 'Av. Ejemplo 123, Guayaquil (dirección ficticia)',
     status: 'Programada',
     productIds: ['vit', 'def'],
-    notes: 'Presentar VITYBELL y dejar material de apoyo de DEFEROL.',
+    notes: 'Presentar FLORIVA y dejar material de apoyo de SOLDEVA.',
     lat: -2.161,
     lon: -79.901,
   },
@@ -627,7 +620,7 @@ export const visits: Visit[] = [
     address: 'Calle Demo 45, Durán (dirección ficticia)',
     status: 'Programada',
     productIds: ['vit'],
-    notes: 'Seguimiento de la solicitud de información técnica de VITYBELL.',
+    notes: 'Seguimiento de la solicitud de información técnica de FLORIVA.',
     lat: -2.172,
     lon: -79.838,
   },
@@ -640,7 +633,7 @@ export const visits: Visit[] = [
     address: 'Av. Muestra 900, Guayaquil (dirección ficticia)',
     status: 'Programada',
     productIds: ['tea', 'def'],
-    notes: 'Llevar la ficha y muestras de TEARSOFT.',
+    notes: 'Llevar la ficha y muestras de LUBRAVIS.',
     lat: -2.159,
     lon: -79.953,
   },
@@ -666,10 +659,10 @@ export const visits: Visit[] = [
     address: 'Av. Ejemplo 123, Guayaquil (dirección ficticia)',
     status: 'Realizada',
     productIds: ['def', 'cor'],
-    notes: 'Se presentaron DEFEROL y CORAESSENS. Interés en material de apoyo.',
+    notes: 'Se presentaron SOLDEVA y KARDENSA. Interés en material de apoyo.',
     lat: -2.161,
     lon: -79.901,
-    report: pastReport(-7, '16:00', 12, ['def', 'cor'], { def: { muestra: 4, impreso: 2 }, cor: { impreso: 3, digital: 1 } }, 'Alto', ['Dejar más material'], 'Se presentaron DEFEROL y CORAESSENS. Interés en material de apoyo.', 'Dra. Pamela Toscano'),
+    report: pastReport(-7, '16:00', 12, ['def', 'cor'], { def: { muestra: 4, impreso: 2 }, cor: { impreso: 3, digital: 1 } }, 'Alto', ['Dejar más material'], 'Se presentaron SOLDEVA y KARDENSA. Interés en material de apoyo.', 'Dra. Pamela Toscano'),
   },
   {
     id: 'vs6',
@@ -694,10 +687,10 @@ export const visits: Visit[] = [
     address: 'Calle Demo 45, Durán (dirección ficticia)',
     status: 'Realizada',
     productIds: ['vit', 'def'],
-    notes: 'Quiere ver la información nutricional de VITYBELL en la próxima visita.',
+    notes: 'Quiere ver la información nutricional de FLORIVA en la próxima visita.',
     lat: -2.172,
     lon: -79.838,
-    report: pastReport(-5, '17:15', 18, ['vit', 'def'], { vit: { muestra: 2, impreso: 1 }, def: { muestra: 3 } }, 'Alto', ['Agendar seguimiento'], 'Quiere ver la información nutricional de VITYBELL en la próxima visita.', 'Dr. Luis Ortega', 7),
+    report: pastReport(-5, '17:15', 18, ['vit', 'def'], { vit: { muestra: 2, impreso: 1 }, def: { muestra: 3 } }, 'Alto', ['Agendar seguimiento'], 'Quiere ver la información nutricional de FLORIVA en la próxima visita.', 'Dr. Luis Ortega', 7),
   },
   {
     id: 'vs8',
@@ -831,7 +824,7 @@ export const chats: Chat[] = [
     unreadFor: { m1: 1, v1: 0 },
     messages: [
       { id: 'c1m1', from: 'v1', text: 'Buenas tardes, doctora. Le confirmo la visita de hoy a las 15:30.', at: '10:02' },
-      { id: 'c1m2', from: 'm1', text: 'Perfecto, Juan. ¿Puede traer información de VITYBELL?', at: '10:15' },
+      { id: 'c1m2', from: 'm1', text: 'Perfecto, Juan. ¿Puede traer información de FLORIVA?', at: '10:15' },
       { id: 'c1m3', from: 'v1', text: 'Claro, le comparto la ficha para que la revise antes.', at: '10:16', productId: 'vit' },
     ],
   },
@@ -840,7 +833,7 @@ export const chats: Chat[] = [
     members: ['m4', 'v1'],
     unreadFor: { m4: 0, v1: 2 },
     messages: [
-      { id: 'c2m1', from: 'm4', text: 'Juan, envié una solicitud de información de VITYBELL.', at: 'Ayer' },
+      { id: 'c2m1', from: 'm4', text: 'Juan, envié una solicitud de información de FLORIVA.', at: 'Ayer' },
       { id: 'c2m2', from: 'm4', text: '¿Me la puede traer en la próxima visita?', at: 'Ayer' },
     ],
   },
@@ -848,10 +841,10 @@ export const chats: Chat[] = [
 
 // ---------- Notificaciones ----------
 export const notices: Notice[] = [
-  { id: 'n1', forRole: 'medico', kind: 'mensaje', title: 'Nuevo mensaje de Juan Carlos Mieles', body: 'Le compartió la ficha de VITYBELL.', at: 'Hace 1 h', read: false, href: '/chat/c1' },
+  { id: 'n1', forRole: 'medico', kind: 'mensaje', title: 'Nuevo mensaje de Juan Carlos Mieles', body: 'Le compartió la ficha de FLORIVA.', at: 'Hace 1 h', read: false, href: '/chat/c1' },
   { id: 'n2', forRole: 'medico', kind: 'solicitud', title: 'Solicitud SOL-0142 en proceso', body: 'Su solicitud de material de apoyo avanzó de estado.', at: 'Hace 2 días', read: false, href: '/solicitud/r1' },
   { id: 'n3', forRole: 'medico', kind: 'visita', title: 'Visita confirmada', body: 'Juan Carlos Mieles pasará hoy a las 15:30 por su consultorio.', at: 'Hace 3 h', read: true, href: '/visita/vs1' },
-  { id: 'n4', forRole: 'visitador', kind: 'solicitud', title: 'Nueva solicitud de Dr. Luis Ortega', body: 'Información técnica de VITYBELL.', at: 'Hace 3 h', read: false, href: '/solicitud/r3' },
+  { id: 'n4', forRole: 'visitador', kind: 'solicitud', title: 'Nueva solicitud de Dr. Luis Ortega', body: 'Información técnica de FLORIVA.', at: 'Hace 3 h', read: false, href: '/solicitud/r3' },
   { id: 'n5', forRole: 'visitador', kind: 'visita', title: 'Recordatorio de visita', body: 'Hoy 15:30 con Dra. Pamela Toscano.', at: 'Hace 4 h', read: false, href: '/visita/vs1' },
   { id: 'n6', forRole: 'visitador', kind: 'mensaje', title: '2 mensajes de Dr. Luis Ortega', body: '¿Me la puede traer en la próxima visita?', at: 'Ayer', read: true, href: '/chat/c2' },
 ];

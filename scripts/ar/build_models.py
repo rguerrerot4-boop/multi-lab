@@ -1,8 +1,7 @@
 """Geometría de caja y escritura de GLB (Android) y USDZ (iPhone) para los modelos de AR.
 
-Lo usan como biblioteca los scripts de cada producto real (scripts/coraessens/modelo.py, scripts/tearsoft/modelo.py…)
-y scripts/fichas/build_fichas.py. Los productos ficticios de prueba (p1…p7), que este script generaba con su
-main(), se retiraron de la app: ya no hay modelos que generar desde aquí.
+Biblioteca usada por scripts/fichas/build_fichas.py. Los modelos de AR de los 5 productos ficticios ya están
+generados en ar/models (<id>-f.glb / .usdz): no hay modelos que generar desde aquí.
 """
 
 import json
@@ -275,7 +274,7 @@ def write_usdz(path, p, jpg_path):
 
 
 def main():
-    sys.exit("Ya no hay productos ficticios: cada producto real genera su modelo con scripts/<producto>/modelo.py")
+    sys.exit("Los modelos de AR ya están generados en ar/models (<id>-f.glb y <id>-f.usdz).")
 
 
 if __name__ == "__main__":

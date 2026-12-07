@@ -81,7 +81,7 @@ export const mascot = {
 // Colores del empaque de cada producto de la vitrina 3D (tomados de las fotos del producto).
 // Solo se usan dentro de su vitrina; el resto de la app sigue con los colores de marca.
 export const packColors = {
-  coraessens: {
+  kardensa: {
     red: '#C9262F',
     redDeep: '#99161F',
     purple: '#5C2C78',
@@ -92,7 +92,7 @@ export const packColors = {
     veil: 'rgba(255, 255, 255, 0.16)', // velo blanco sobre el morado (chips, botones)
     veilLine: 'rgba(255, 255, 255, 0.4)',
   },
-  pancreogen: {
+  pancriva: {
     teal: '#1F6B6E', // teal de la etiqueta (acciones, cifras; contraste AA sobre blanco)
     tealDeep: '#0E3A3C', // pastilla del nombre
     night: '#061718', // fondo más profundo del catálogo
@@ -105,7 +105,7 @@ export const packColors = {
     veil: 'rgba(255, 255, 255, 0.10)',
     veilLine: 'rgba(255, 255, 255, 0.28)',
   },
-  tearsoft: {
+  lubravis: {
     navy: '#32316C', // azul violeta del texto de la caja (títulos, cifras, acciones; AA sobre blanco y celeste)
     navyDeep: '#1E1D4A',
     sky: '#8AD1FD', // celeste de la parte de arriba de la caja (solo fondos, nunca texto)
@@ -120,8 +120,8 @@ export const packColors = {
     // franja arcoíris de la caja (de abajo a arriba): solo decoración
     rainbow: ['#2C77AC', '#24B96D', '#F5DC34', '#F68C2B', '#F7592C'],
   },
-  // DEFEROL (Procaps): turquesa de la caja, plateado del estampado y rojo coral de «Muestra médica»
-  deferol: {
+  // SOLDEVA: turquesa de la caja, plateado del estampado y rojo coral de «Muestra médica»
+  soldeva: {
     aqua: '#66D9CF', // turquesa de la caja (solo fondos y decoración, nunca texto)
     aquaSoft: '#D6F4F1',
     aquaMist: '#EEFAF9', // fondo de la página
@@ -137,8 +137,8 @@ export const packColors = {
     capsule: '#F2B33D', // cápsula blanda ilustrativa (solo decoración)
     tile: '#FFFFFF',
   },
-  // VITYBELL (Procaps): rosado lila de la caja, rojo del logotipo, magenta de la etiqueta y dorado de las líneas
-  vitybell: {
+  // FLORIVA: rosado lila de la caja, rojo del logotipo, magenta de la etiqueta y dorado de las líneas
+  floriva: {
     blush: '#F7ECF5', // fondo de la página
     pink: '#E6D0E6', // rosado de la caja (solo fondos y decoración)
     pinkSoft: '#F1E2EF',

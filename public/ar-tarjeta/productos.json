@@ -1,42 +1,42 @@
 [
  {
   "id": "cor",
-  "name": "CORAESSENS",
-  "lab": "Nutrabiotics",
+  "name": "KARDENSA",
+  "lab": "Bioandes",
   "category": "Suplemento dietario",
-  "real": true,
+  "modelo": "cor-f",
   "escala": 0.8
  },
  {
   "id": "pan",
-  "name": "PANCREOGEN",
-  "lab": "Nutrabiotics",
+  "name": "PANCRIVA",
+  "lab": "Bioandes",
   "category": "Suplemento dietario",
-  "real": true,
+  "modelo": "pan-f",
   "escala": 0.35
  },
  {
   "id": "tea",
-  "name": "TEARSOFT",
-  "lab": "Procaps",
+  "name": "LUBRAVIS",
+  "lab": "Bioandes",
   "category": "Solución oftálmica",
-  "real": true,
+  "modelo": "tea-f",
   "escala": 0.65
  },
  {
   "id": "def",
-  "name": "DEFEROL",
-  "lab": "Procaps",
+  "name": "SOLDEVA",
+  "lab": "Bioandes",
   "category": "Vitamina D3",
-  "real": true,
+  "modelo": "def-f",
   "escala": 0.65
  },
  {
   "id": "vit",
-  "name": "VITYBELL",
-  "lab": "Procaps",
+  "name": "FLORIVA",
+  "lab": "Bioandes",
   "category": "Suplemento alimenticio",
-  "real": true,
+  "modelo": "vit-f",
   "escala": 0.65
  }
 ]

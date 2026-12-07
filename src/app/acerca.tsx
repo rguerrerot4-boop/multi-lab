@@ -17,8 +17,8 @@ export default function Acerca() {
         <Text style={type.body}>
           Proyecto de titulación de la carrera de Multimedia y Producción Audiovisual. Las personas, consultorios y
           ubicaciones son ficticios y se usan solo para demostrar los recorridos de la aplicación. Los cinco productos del catálogo
-          (CORAESSENS y PANCREOGEN de Nutrabiotics; TEARSOFT, DEFEROL y VITYBELL de Procaps) son reales y se muestran con permiso
-          de su laboratorio, con la información tomada de su empaque.
+          (KARDENSA, PANCRIVA, LUBRAVIS, SOLDEVA y FLORIVA) y su laboratorio, Bioandes, también son ficticios: se crearon para
+          demostrar el catálogo multimedia y no corresponden a productos a la venta.
         </Text>
         <Text style={type.body}>
           Funciona sin servidor: los datos viven en el dispositivo durante la sesión. Mensajería en tiempo real, documentos autorizados,

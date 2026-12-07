@@ -6,7 +6,7 @@ import { PedestalShape } from '@/components/Pedestal';
 import { colors } from '@/theme';
 
 // Caja 3D con las fotos reales del empaque como textura.
-// Cada cara es una foto enderezada (scripts/coraessens/texturas.py) que se proyecta con una
+// Cada cara es una foto enderezada que se proyecta con una
 // matriz afín: en proyección ortográfica cada cara es un paralelogramo, así que el mapeo es exacto
 // y no hay costuras. Gira en cualquier dirección con inercia, flota y se apoya sobre su sombra.
 

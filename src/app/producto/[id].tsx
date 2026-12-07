@@ -2,14 +2,14 @@ import { useLocalSearchParams } from 'expo-router';
 import { AppHeader, EmptyState, Screen } from '@/components/ui';
 import { productById } from '@/data/mock';
 import Ficha from '@/screens/Ficha';
-import FichaPancreogen from '@/screens/FichaPancreogen';
-import FichaDeferol from '@/screens/FichaDeferol';
-import FichaVitybell from '@/screens/FichaVitybell';
-import FichaTearsoft from '@/screens/FichaTearsoft';
+import FichaPancriva from '@/screens/FichaPancriva';
+import FichaSoldeva from '@/screens/FichaSoldeva';
+import FichaFloriva from '@/screens/FichaFloriva';
+import FichaLubravis from '@/screens/FichaLubravis';
 
 // Ficha del producto (diseño en src/screens/Ficha.tsx)
 export default function Producto() {
-  const { id, modo } = useLocalSearchParams<{ id: string; modo?: string }>();
+  const { id } = useLocalSearchParams<{ id: string }>();
   const p = productById(id);
   if (!p) {
     return (
@@ -19,9 +19,9 @@ export default function Producto() {
     );
   }
   // el frasco 360° tiene su propio catálogo (distinto de la ficha de la caja)
-  if (p.id === 'tea') return <FichaTearsoft key={p.id} product={p} initialMode={modo === 'ficticio' ? 'ficticio' : 'real'} />;
-  if (p.id === 'def') return <FichaDeferol key={p.id} product={p} initialMode={modo === 'ficticio' ? 'ficticio' : 'real'} />;
-  if (p.id === 'vit') return <FichaVitybell key={p.id} product={p} initialMode={modo === 'ficticio' ? 'ficticio' : 'real'} />;
-  if (p.bottle) return <FichaPancreogen key={p.id} product={p} initialMode={modo === 'ficticio' ? 'ficticio' : 'real'} />;
-  return <Ficha key={p.id} product={p} initialMode={modo === 'ficticio' ? 'ficticio' : 'real'} />;
+  if (p.id === 'tea') return <FichaLubravis key={p.id} product={p} />;
+  if (p.id === 'def') return <FichaSoldeva key={p.id} product={p} />;
+  if (p.id === 'vit') return <FichaFloriva key={p.id} product={p} />;
+  if (p.bottle) return <FichaPancriva key={p.id} product={p} />;
+  return <Ficha key={p.id} product={p} />;
 }

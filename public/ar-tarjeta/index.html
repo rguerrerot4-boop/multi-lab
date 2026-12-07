@@ -91,7 +91,7 @@
         <span class="logo"><img src="logo-full.png" alt="Multi LAB" /></span>
         <h1>Realidad aumentada con tarjeta</h1>
         <p class="sub" id="producto">Apunta la cámara a una tarjeta de Multi LAB y el producto aparece encima.</p>
-        <span class="chip" id="chip">Productos reales · con permiso del laboratorio</span>
+        <span class="chip" id="chip">Productos ficticios · prototipo académico</span>
         <div class="steps">
           <div class="step"><span class="num">1</span><div><b>Abre la cámara</b><span>El navegador te pedirá permiso para usarla.</span></div></div>
           <div class="step"><span class="num">2</span><div><b>Apunta al frente de la tarjeta</b><span>El lado con el producto, con buena luz y sin reflejos. Puedes acercarte o alejarte: el producto se queda quieto.</span></div></div>
@@ -102,7 +102,7 @@
         <a class="btn ghost" id="ficha" href="#" target="_blank" rel="noopener" style="display: none">Ver la ficha del producto (PDF)</a>
         <a class="btn ghost" id="pdf" href="tarjetas-multilab.pdf" target="_blank" rel="noopener">Descargar tarjetas para imprimir</a>
         <a class="btn ghost" href="../">Ir a Multi LAB</a>
-        <p class="fine" id="fino">Modelos hechos con las fotos del empaque de CORAESSENS y PANCREOGEN (Nutrabiotics) y de TEARSOFT, DEFEROL y VITYBELL (Procaps), mostrados con permiso del laboratorio. La primera vez descarga unos 3 MB y necesita internet.</p>
+        <p class="fine" id="fino">Productos y laboratorio (Bioandes) ficticios, creados para el prototipo académico Multi LAB. La primera vez descarga unos 3 MB y necesita internet.</p>
       </div>
     </section>
 
@@ -128,11 +128,11 @@
       // ese factor y el producto se ve igual que antes sobre la tarjeta.
       const PANEL_EN_FRENTE = 0.91;
       const escala = (p) => ((p.escala ?? 0.6) / PANEL_M) * PANEL_EN_FRENTE;
-      const labDe = (p) => (p.real ? `${p.lab} · producto real con permiso` : `${p.lab} (ficticio) · producto ficticio`);
+      const labDe = (p) => `${p.lab} (ficticio) · producto ficticio`;
 
       const productos = await fetch('productos.json').then((r) => r.json());
       const pedido = productos.find((p) => p.id === params.get('p'));
-      if (pedido) $('producto').textContent = `${pedido.name} · ${pedido.real ? pedido.lab : `${pedido.lab} (ficticio)`}. Apunta la cámara a su tarjeta y el producto aparece encima.`;
+      if (pedido) $('producto').textContent = `${pedido.name} · ${pedido.lab} (ficticio). Apunta la cámara a su tarjeta y el producto aparece encima.`;
       // con un producto pedido, se descarga solo su tarjeta
       if (pedido) {
         $('pdf').href = `tarjetas/${pedido.id}.pdf`;
@@ -142,7 +142,6 @@
       }
       const buscar = pedido ? `Apunta a la tarjeta de ${pedido.name}` : 'Apunta al frente de la tarjeta';
       $('estado').textContent = buscar;
-      if (pedido?.real) $('chip').textContent = 'Producto real · con permiso del laboratorio';
 
       const aviso = (texto) => { $('aviso').textContent = texto; $('aviso').style.display = 'block'; };
       if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) aviso('Este navegador no permite usar la cámara aquí. Abre la página en Safari (iPhone) o Chrome (Android).');
@@ -163,14 +162,14 @@
       async function cargarModelo(i, anchor) {
         if (modelos.has(i)) return modelos.get(i);
         const p = productos[i];
-        const promesa = loader.loadAsync(`modelos/${p.id}.glb`).then((gltf) => {
+        const promesa = loader.loadAsync(`modelos/${p.modelo ?? p.id}.glb`).then((gltf) => {
           // el panel mide 1 unidad de ancho; el producto queda de pie sobre él
           const base = new THREE.Group();
           base.rotation.x = Math.PI / 2;
           base.scale.setScalar(escala(p));
-          // modelo animado (CORAESSENS y PANCREOGEN): el producto sale de la tarjeta girando y aparece su nombre en 3D
+          // modelo animado (KARDENSA y PANCRIVA): el producto sale de la tarjeta girando y aparece su nombre en 3D
           const animado = gltf.animations.length > 0;
-          // PANCREOGEN viene agrandado para los visores de AR del sistema (`escalaAR`); aquí va a tamaño real y lo ajusta `escala`
+          // PANCRIVA viene agrandado para los visores de AR del sistema (`escalaAR`); aquí va a tamaño real y lo ajusta `escala`
           let escalaAR = 1;
           gltf.scene.traverse((o) => {
             if (typeof o.userData.escalaAR === 'number') {
@@ -193,7 +192,7 @@
           );
           sombra.rotation.x = -Math.PI / 2;
           sombra.position.y = 0.0005;
-          // TEARSOFT, DEFEROL y VITYBELL van sin sombra ni aro en el piso: sobre la tarjeta se veían como una mancha oscura
+          // LUBRAVIS, SOLDEVA y FLORIVA van sin sombra ni aro en el piso: sobre la tarjeta se veían como una mancha oscura
           const limpio = SIN_SOMBRA.has(p.id);
           if (limpio) {
             const aro = gltf.scene.getObjectByName('Aro');
@@ -219,7 +218,7 @@
             // cuadro del reposo en que el producto queda de frente: ahí se queda quieto (salvo que toquen «Girar producto»)
             m.frente = frenteDe(gltf.animations[0], m.reposo);
             m.mixer.setTime(reduce ? m.frente : 0);
-            // los que no traen entrada propia (TEARSOFT, DEFEROL, VITYBELL) reciben una aquí: ver `entrada()`
+            // los que no traen entrada propia (LUBRAVIS, SOLDEVA, FLORIVA) reciben una aquí: ver `entrada()`
             if (m.reposo[0] === 0 && caja) {
               m.mixer.setTime(m.frente);
               const sueltas = [];
@@ -263,7 +262,7 @@
         return mejor;
       }
       const SIN_SOMBRA = new Set(['tea', 'def', 'vit']);
-      // Entrada de TEARSOFT, DEFEROL y VITYBELL (sus modelos no traen una): la caja sale de la tarjeta creciendo y dando
+      // Entrada de LUBRAVIS, SOLDEVA y FLORIVA (sus modelos no traen una): la caja sale de la tarjeta creciendo y dando
       // una vuelta, y después las gotas o cápsulas brotan desde el centro hasta su lugar. Termina quieta y de frente.
       const DURA = 1700;
       const salida = (x) => 1 + 2.4 * Math.pow(x - 1, 3) + 1.4 * Math.pow(x - 1, 2); // con un pequeño rebote
@@ -387,7 +386,7 @@
             // achica lo justo para que su punta quede a la mitad de la distancia. Se calcula con la pose que se
             // muestra (quieta), así que no agrega movimiento.
             const dist = g.position.length() / Math.max(1e-6, g.scale.x); // en anchos de tarjeta
-            // (CORAESSENS se ve bien de cerca tal cual: no se achica)
+            // (KARDENSA se ve bien de cerca tal cual: no se achica)
             const kObj = f.sinAjuste ? 1 : Math.min(1, (0.55 * dist) / f.altura);
             if (f.k < 0) f.k = kObj;
             else if (!f.quieto) f.k += (kObj - f.k) * pasoBajo(1.5, Math.max(dt, 1e-3));

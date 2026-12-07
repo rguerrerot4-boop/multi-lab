@@ -113,7 +113,7 @@ function productosDejados(c: AsistenteCtx): Respuesta {
     text: `En su última visita, ${cuando(v.dayOffset)}, le dejaron ${lista(entregas(v))}.${resumen}`,
     href: `/visita/${v.id}`,
     hrefLabel: 'Ver el detalle',
-    chips: ['¿Quién me visitó por última vez?', 'Háblame de DEFEROL'],
+    chips: ['¿Quién me visitó por última vez?', 'Háblame de SOLDEVA'],
   };
 }
 
@@ -321,16 +321,17 @@ export function paraVoz(text: string) {
   };
   return text
     .replace(/[«»]/g, '')
+    .replace(/ \(ficticio\)/g, '')
     // las marcas, escritas como se pronuncian (en mayúsculas la voz las deletrea o las lee en inglés)
-    .replace(/CORAESSENS/g, 'Coraesens')
-    .replace(/PANCREOGEN/g, 'Pancreogen')
-    .replace(/TEARSOFT/g, 'Tirsoft')
-    .replace(/DEFEROL/g, 'Deferol')
-    .replace(/VITYBELL/g, 'Vitibel')
+    .replace(/KARDENSA/g, 'Kardensa')
+    .replace(/PANCRIVA/g, 'Pancriva')
+    .replace(/LUBRAVIS/g, 'Lubravis')
+    .replace(/SOLDEVA/g, 'Soldeva')
+    .replace(/FLORIVA/g, 'Floriva')
     .replace(/Multi LAB/g, 'Multilab')
     .replace(/\b(\d{1,2}):(\d{2})\b/g, hora)
     .replace(/\bla 0+(\d+)/g, 'la $1')
-    .replace(/^(Coraesens|Pancreogen|Tirsoft|Deferol|Vitibel): /, '$1. ')
+    .replace(/^(Kardensa|Pancriva|Lubravis|Soldeva|Floriva): /, '$1. ')
     .replace(/: /g, ', ')
     .replace(/\s·\s/g, ', ')
     .replace(/suero 25 \(OH\) D < 25 nmol\/L/g, 'suero 25 hidroxi vitamina D menor a 25 nanomoles por litro')

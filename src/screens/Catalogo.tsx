@@ -82,10 +82,10 @@ export default function Catalogo() {
                 <Chip key={c} label={c} selected={cat === c} onPress={() => setCat(c)} />
               ))}
             </ScrollView>
-            {/* solo los 5 productos reales, mostrados con permiso de Nutrabiotics y Procaps */}
+            {/* los 5 productos ficticios del laboratorio Bioandes */}
             <View style={[styles.row, { justifyContent: 'space-between' }]}>
               <Text style={[type.caption, { flex: 1 }]}>
-                {list.length} {list.length === 1 ? 'producto' : 'productos'} · Nutrabiotics y Procaps · productos reales, con permiso del laboratorio
+                {list.length} {list.length === 1 ? 'producto' : 'productos'} · Bioandes · productos ficticios
               </Text>
               <Pressable
                 onPress={() => setGrid((g) => !g)}

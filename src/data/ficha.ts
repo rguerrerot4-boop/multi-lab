@@ -1,8 +1,8 @@
-// Contenido de la ficha de cada producto (la misma pantalla sirve para el producto real y los ficticios).
+// Contenido de la ficha de cada producto (KARDENSA y los demás productos ficticios).
 import type { BoxTextures } from '@/components/PhotoBox3D';
 import { colors, packColors } from '@/theme';
 import { labLabel, type Product } from './mock';
-import { CORAESSENS, vitrinaCards, type VitrinaCard, type VitrinaMode } from './vitrina';
+import { KARDENSA, vitrinaCards, type VitrinaCard, type VitrinaMode } from './vitrina';
 
 export interface FichaPal {
   main: string; // color fuerte (tarjetas, cifras, títulos gigantes sobre fondo claro)
@@ -20,19 +20,19 @@ export interface FichaPal {
 /** Colores: los del empaque si el producto tiene fotos; si no, el tono del producto con los de Multi LAB */
 export function fichaPalette(p: Product): FichaPal {
   if (p.id === 'tea') {
-    const T = packColors.tearsoft;
+    const T = packColors.lubravis;
     return { main: T.navy, mainDeep: T.navyDeep, bg: T.navy, bgDeep: T.navyDeep, paper: T.paper, line: T.line, ink: T.ink, giant: T.navy, veil: T.veil, veilLine: T.veilLine };
   }
   if (p.id === 'vit') {
-    const V = packColors.vitybell;
-    return { main: V.rose, mainDeep: V.roseDeep, bg: V.plum, bgDeep: V.plumDeep, paper: V.blush, line: V.line, ink: V.plum, giant: V.rose, veil: packColors.tearsoft.veil, veilLine: packColors.tearsoft.veilLine };
+    const V = packColors.floriva;
+    return { main: V.rose, mainDeep: V.roseDeep, bg: V.plum, bgDeep: V.plumDeep, paper: V.blush, line: V.line, ink: V.plum, giant: V.rose, veil: packColors.lubravis.veil, veilLine: packColors.lubravis.veilLine };
   }
   if (p.id === 'def') {
-    const D = packColors.deferol;
-    return { main: D.deep, mainDeep: D.ink, bg: D.deep, bgDeep: D.ink, paper: D.aquaMist, line: D.line, ink: D.ink, giant: D.deep, veil: packColors.tearsoft.veil, veilLine: packColors.tearsoft.veilLine };
+    const D = packColors.soldeva;
+    return { main: D.deep, mainDeep: D.ink, bg: D.deep, bgDeep: D.ink, paper: D.aquaMist, line: D.line, ink: D.ink, giant: D.deep, veil: packColors.lubravis.veil, veilLine: packColors.lubravis.veilLine };
   }
   if (p.photo) {
-    const C = packColors.coraessens;
+    const C = packColors.kardensa;
     return { main: C.red, mainDeep: C.redDeep, bg: C.purple, bgDeep: C.purpleDeep, paper: C.blush, line: C.line, ink: C.ink, giant: C.red, veil: C.veil, veilLine: C.veilLine };
   }
   const main = p.hue === colors.turquesa ? colors.primary : p.hue;
@@ -45,8 +45,8 @@ export function fichaPalette(p: Product): FichaPal {
     line: colors.border,
     ink: colors.ink,
     giant: colors.primary,
-    veil: packColors.coraessens.veil,
-    veilLine: packColors.coraessens.veilLine,
+    veil: packColors.kardensa.veil,
+    veilLine: packColors.kardensa.veilLine,
   };
 }
 
@@ -79,23 +79,23 @@ export function specsOf(p: Product) {
 }
 
 export function fichaContent(p: Product, mode: VitrinaMode): FichaContent {
-  if (p.photo && p.id === CORAESSENS.id) {
-    const n = CORAESSENS.names[mode];
+  if (p.photo && p.id === KARDENSA.id) {
+    const n = KARDENSA.names[mode];
     return {
       name: n.name,
       mark: n.mark,
       labLine: n.labLine,
       disclaimer: n.disclaimer,
-      formula: CORAESSENS.formula,
-      badges: CORAESSENS.badges,
-      stamp: CORAESSENS.sample,
+      formula: KARDENSA.formula,
+      badges: KARDENSA.badges,
+      stamp: KARDENSA.sample,
       cards: vitrinaCards(mode),
       facts: specsOf(p),
       notes: p.notes ?? [],
-      textures: CORAESSENS.textures[mode],
+      textures: KARDENSA.textures[mode],
       ar: { id: n.arId, name: n.name, arTitle: n.arTitle },
-      cardId: mode === 'real' ? CORAESSENS.id : null,
-      hasModes: true,
+      cardId: KARDENSA.id,
+      hasModes: false,
     };
   }
   // productos ficticios: las tarjetas siguen las caras dibujadas en su caja 3D

@@ -39,7 +39,7 @@ import { colors, font, radius, space } from '@/theme';
 //    tarjeta del centro, la tarjeta se voltea para leer su texto y la foto se puede ampliar,
 // 4) componentes en manchas de tinta alrededor del envase, 5) modo de uso y avisos,
 // 6) pedestal y presentación en fila, 7) cierre con letras grandes y acciones.
-// Los colores son los del empaque (producto real) o el tono del producto (ficticios).
+// Los colores son los del empaque de cada producto.
 
 type Sec = 'hero' | 'tecnica' | 'caras' | 'notas' | 'pedestal';
 
@@ -48,7 +48,7 @@ export default function Ficha({ product: p, presenting = false, visita, initialM
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const reduce = useReduceMotion();
-  const [mode, setMode] = useState<VitrinaMode>(initialMode ?? 'real');
+  const mode: VitrinaMode = 'ficticio';
   const pal = fichaPalette(p);
   const c = useMemo(() => fichaContent(p, mode), [p, mode]);
 
@@ -193,11 +193,7 @@ export default function Ficha({ product: p, presenting = false, visita, initialM
               </View>
             ) : null}
             <View style={{ flex: 1 }} />
-            {c.hasModes ? (
-              <ModeToggle value={mode} onChange={setMode} options={[{ value: 'real', label: 'Nombre real' }, { value: 'ficticio', label: 'Ficticio' }]} color={pal.bg} veil={pal.veil} />
-            ) : (
-              <RoundButton icon="share-social-outline" label="Compartir ficha" onPress={() => setShare(true)} color={pal.bg} />
-            )}
+            <RoundButton icon="share-social-outline" label="Compartir ficha" onPress={() => setShare(true)} color={pal.bg} />
           </View>
 
           <View style={{ position: 'absolute', left: 0, right: 0, bottom: 54, alignItems: 'center' }}>

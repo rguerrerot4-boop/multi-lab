@@ -3,7 +3,7 @@
 // ángulo actual cambiando su opacidad (todo con el controlador nativo de animaciones).
 // También dibuja la secuencia de apertura (la tapa se desenrosca y salen las cápsulas) y los puntos
 // interactivos, que siguen la etiqueta al girar porque su posición se proyecta con la misma cámara
-// con la que se renderizaron los cuadros (scripts/pancreogen: pan.html).
+// con la que se renderizaron los cuadros.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Easing, Image, Pressable, Text, View, type ImageSourcePropType } from 'react-native';
 import Svg, { Defs, Ellipse, RadialGradient, Stop } from 'react-native-svg';

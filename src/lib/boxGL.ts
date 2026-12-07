@@ -1,7 +1,7 @@
-// Caja de un empaque fotografiado (TEARSOFT y DEFEROL) en 3D real (WebGL con three.js) para la versión web: las
-// seis caras son las fotos enderezadas del empaque (scripts/tearsoft/texturas.py, scripts/deferol/texturas.py). La
+// Caja de un empaque fotografiado (LUBRAVIS y SOLDEVA) en 3D real (WebGL con three.js) para la versión web: las
+// seis caras son las fotos enderezadas del empaque. La
 // caja se puede desplegar en su troquel (las caras giran sobre sus pliegues hasta quedar planas) y volver a armarse;
-// alrededor giran gotas (TEARSOFT) o cápsulas blandas ilustrativas (DEFEROL). Se arrastra para girarla (con inercia),
+// alrededor giran gotas (LUBRAVIS) o cápsulas blandas ilustrativas (SOLDEVA). Se arrastra para girarla (con inercia),
 // puede girar sola hasta mostrar una cara y, quieta, gira despacio. Solo se carga en la web (import dinámico).
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -181,7 +181,7 @@ export function createBoxGL(canvas: HTMLCanvasElement, opts: BoxGLOptions): BoxG
       drops.push(m);
     }
   }
-  // radio de la órbita: alrededor de la caja (la de DEFEROL es ancha)
+  // radio de la órbita: alrededor de la caja (la de SOLDEVA es ancha)
   const orbit = Math.max(0.78, Math.hypot(W, D) / 2 + 0.16);
 
   const camera = new THREE.PerspectiveCamera(28, 1, 0.05, 50);

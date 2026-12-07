@@ -9,10 +9,10 @@ import { ShareSheet } from '@/components/ShareSheet';
 import { Button, goBack } from '@/components/ui';
 import { labLabel, personById, productById, type IconName } from '@/data/mock';
 import Ficha from '@/screens/Ficha';
-import FichaPancreogen from '@/screens/FichaPancreogen';
-import FichaDeferol from '@/screens/FichaDeferol';
-import FichaVitybell from '@/screens/FichaVitybell';
-import FichaTearsoft from '@/screens/FichaTearsoft';
+import FichaPancriva from '@/screens/FichaPancriva';
+import FichaSoldeva from '@/screens/FichaSoldeva';
+import FichaFloriva from '@/screens/FichaFloriva';
+import FichaLubravis from '@/screens/FichaLubravis';
 import { useMine } from '@/store/AppStore';
 import { colors, font, radius, space } from '@/theme';
 
@@ -76,10 +76,10 @@ export default function Presentacion() {
   const { id, visita, modo } = useLocalSearchParams<{ id: string; visita?: string; modo?: string }>();
   const prod = productById(id);
   // los productos fotografiados se presentan con su ficha 3D; ?modo=diapositivas abre la revista de siempre
-  if (prod?.id === 'tea' && modo !== 'diapositivas') return <FichaTearsoft product={prod} presenting visita={visita} />;
-  if (prod?.id === 'def' && modo !== 'diapositivas') return <FichaDeferol product={prod} presenting visita={visita} />;
-  if (prod?.id === 'vit' && modo !== 'diapositivas') return <FichaVitybell product={prod} presenting visita={visita} />;
-  if (prod?.bottle && modo !== 'diapositivas') return <FichaPancreogen product={prod} presenting visita={visita} />;
+  if (prod?.id === 'tea' && modo !== 'diapositivas') return <FichaLubravis product={prod} presenting visita={visita} />;
+  if (prod?.id === 'def' && modo !== 'diapositivas') return <FichaSoldeva product={prod} presenting visita={visita} />;
+  if (prod?.id === 'vit' && modo !== 'diapositivas') return <FichaFloriva product={prod} presenting visita={visita} />;
+  if (prod?.bottle && modo !== 'diapositivas') return <FichaPancriva product={prod} presenting visita={visita} />;
   if (prod?.photo && modo !== 'diapositivas') return <Ficha product={prod} presenting visita={visita} />;
   return <Revista id={id} visita={visita} />;
 }

@@ -17,10 +17,10 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { WelcomeHost } from "@/components/WelcomeTransition";
 import { AppProvider } from "@/store/AppStore";
 import "@/data/vitrina"; // agrega las fotos del empaque a los productos que las tienen
-import "@/data/pancreogen"; // agrega el frasco 360° de PANCREOGEN
-import "@/data/tearsoft"; // agrega la caja fotografiada de TEARSOFT
-import "@/data/deferol"; // agrega la caja fotografiada de DEFEROL
-import "@/data/vitybell"; // agrega la caja fotografiada de VITYBELL
+import "@/data/pancriva"; // agrega el frasco 360° de PANCRIVA
+import "@/data/lubravis"; // agrega la caja fotografiada de LUBRAVIS
+import "@/data/soldeva"; // agrega la caja fotografiada de SOLDEVA
+import "@/data/floriva"; // agrega la caja fotografiada de FLORIVA
 import { COLUMNA, rutaCompleta, usaColumna } from "@/lib/columna";
 import { colors } from "@/theme";
 

@@ -10,7 +10,7 @@ import { PressableScale, Tag, logoMark } from './ui';
 export function ProductVisual({ product, height = 150, view = 0 }: { product: Product; height?: number; view?: number }) {
   // frasco fotografiado en 360°: el cuadro de frente sobre los colores de su etiqueta
   if (product.bottle) {
-    const P = packColors.pancreogen;
+    const P = packColors.pancriva;
     const bh = height * 0.86;
     return (
       <LinearGradient colors={[P.teal, P.night]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[s.wrap, { height }]}>
@@ -26,7 +26,7 @@ export function ProductVisual({ product, height = 150, view = 0 }: { product: Pr
   }
   // producto fotografiado: la foto real de la caja sobre los colores de su empaque
   if (product.photo) {
-    const C = packColors.coraessens;
+    const C = packColors.kardensa;
     const face = view === 1 ? 'right' : view === 2 ? 'left' : 'front';
     const ph = height * 0.8;
     const { w, h, d } = product.photo.dims;

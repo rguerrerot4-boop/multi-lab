@@ -1,6 +1,6 @@
 // Frasco en 3D real (WebGL con three.js) para la versión web: el mismo modelo animado de la realidad
-// aumentada (ar/models/pan.glb), con la misma cámara y las mismas luces con que se renderizaron los cuadros
-// (scripts/pancreogen/cuadros/render.html). Gira a cualquier ángulo sin saltos ni imagen doble y se ve
+// aumentada (ar/models/pan-f.glb), con la misma cámara y las mismas luces con que se renderizaron los cuadros
+//. Gira a cualquier ángulo sin saltos ni imagen doble y se ve
 // nítido en cualquier pantalla. Si WebGL o el modelo fallan, Bottle360 sigue con los cuadros.
 // Este módulo se carga solo en la web y bajo demanda (import dinámico).
 import * as THREE from 'three';
@@ -22,7 +22,7 @@ export interface GLPad {
   b: number;
 }
 
-// tiempos del modelo animado (scripts/pancreogen/modelo.py): cerrado y con las 12 cápsulas afuera
+// tiempos del modelo animado: cerrado y con las 12 cápsulas afuera
 const T_CLOSED = 1.9;
 const T_OPEN = 5.55;
 
